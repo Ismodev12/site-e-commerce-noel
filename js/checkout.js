@@ -375,13 +375,6 @@ f.addEventListener("submit", async (e) => {
         "Commande reçue par Netlify, mais erreur d'enregistrement local."
       );
     }
-
-    // Effacer les champs bancaires de la page
-    f.numeroCarte.value = "";
-    f.cvc.value = "";
-    f.expiration.value = "";
-    f.titulaire.value = "";
-
     // Vider le panier
     Panier.vider();
 
