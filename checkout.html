@@ -32,7 +32,9 @@
     <div class="conteneur commande">
       <section data-commande-zone aria-label="Formulaire de commande">
         <div class="etapes" aria-label="Progression"><span><b>1</b>Panier</span><i></i><span class="is-actif" aria-current="step"><b>2</b>Livraison et paiement</span><i></i><span><b>3</b>Confirmation</span></div>
-        <form data-commande-form name="formulaire de commande" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <form data-commande-form name="commande" method="POST" data-netlify="true">
+            <input type="hidden" name="form-name" value="commande">
+            <input type="hidden" name="details_commande" value="">
           <p class="form-erreur" role="alert"></p>
           <div class="form-bloc">
             <h2>Vos coordonnées</h2>

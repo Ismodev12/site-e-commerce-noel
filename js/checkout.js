@@ -239,68 +239,173 @@
     document.addEventListener("panier:change", rendreModes);
     rendreModes();
 
-    f.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const invalides = Object.keys(REGLES).filter((nom) => !valider(f, nom));
-      const bandeau = G.$(".form-erreur", f);
-      if (invalides.length) {
-        bandeau.textContent = invalides.length === 1 ? "Un champ est à corriger avant de valider." : invalides.length + " champs sont à corriger avant de valider.";
-        bandeau.classList.add("is-visible");
-        f.elements[invalides[0]].focus();
-        return;
-      }
-      bandeau.classList.remove("is-visible");
+    
+f.addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-      const lignes = Panier.lignes();
-      if (!lignes.length) { rendreRecap(); return; }
-      const t = Panier.totaux(modeLivraison);
-      const val = (n) => f.elements[n].value.trim();
-      const commande = {
-        numero: window.Commandes.nouveauNumero(),
-        date: new Date().toISOString(),
-        statut: "Paiement en cours",
-        // Jamais le numéro complet ni le cryptogramme : uniquement de quoi afficher « Visa •••• 4242 ».
-        paiement: {
-          moyen: "Carte bancaire",
-          marque: marqueCarte(f.numeroCarte.value),
-          derniers4: chiffres(f.numeroCarte.value).slice(-4),
-          titulaire: val("titulaire"),
-          expiration: val("expiration")
-        },
-        client: {
-          prenom: val("prenom"), nom: val("nom"), email: val("email"), telephone: val("telephone"),
-          adresse: val("adresse"), codePostal: val("codePostal"), ville: val("ville"), pays: val("pays"), infos: val("infos")
-        },
-        lignes: lignes.map((l) => ({
-          id: l.id, nom: l.produit.nom, marque: l.produit.marque, variante: l.variante,
-          qte: l.qte, prixUnitaire: l.produit.prix, total: Math.round(l.produit.prix * l.qte * 100) / 100, image: l.produit.images[0]
-        })),
-        modeLivraison: t.mode,
-        modeLivraisonNom: t.modeNom,
-        relais: t.mode === "relais" ? { reseau: CFG.livraison.relais.reseau, nom: val("relaisNom"), adresse: val("relaisAdresse") } : null,
-        sousTotal: t.sousTotal,
-        livraison: t.livraison,
-        total: t.total,
-        devise: CFG.devise
-      };
-      // Les données sensibles quittent le formulaire immédiatement.
-      f.numeroCarte.value = "";
-      f.cvc.value = "";
-      boutonPayer.disabled = true;
-      boutonPayer.textContent = "Paiement en cours…";
-      // Simulation du délai d'autorisation bancaire.
-      setTimeout(() => {
-        if (!window.Commandes.enregistrer(commande)) {
-          boutonPayer.disabled = false;
-          libellePayer();
-          bandeau.textContent = "Impossible d'enregistrer la commande sur cet appareil. Réessayez dans quelques instants.";
-          bandeau.classList.add("is-visible");
-          return;
+  // Empêcher les doubles soumissions
+  if (f.dataset.envoiEnCours === "true") return;
+
+  const invalides = Object.keys(REGLES).filter(
+    (nom) => !valider(f, nom)
+  );
+
+  const bandeau = G.$(".form-erreur", f);
+
+  if (invalides.length) {
+    bandeau.textContent =
+      invalides.length === 1
+        ? "Un champ est à corriger avant de valider."
+        : invalides.length + " champs sont à corriger avant de valider.";
+
+    bandeau.classList.add("is-visible");
+    f.elements[invalides[0]].focus();
+    return;
+  }
+
+  bandeau.classList.remove("is-visible");
+
+  const lignes = Panier.lignes();
+
+  if (!lignes.length) {
+    rendreRecap();
+    return;
+  }
+
+  const t = Panier.totaux(modeLivraison);
+  const val = (n) => f.elements[n].value.trim();
+
+  const commande = {
+    numero: window.Commandes.nouveauNumero(),
+    date: new Date().toISOString(),
+    statut: "Paiement simulé",
+    paiement: {
+      moyen: "Carte bancaire",
+      marque: marqueCarte(f.numeroCarte.value),
+      derniers4: chiffres(f.numeroCarte.value).slice(-4)
+    },
+    client: {
+      prenom: val("prenom"),
+      nom: val("nom"),
+      email: val("email"),
+      telephone: val("telephone"),
+      adresse: val("adresse"),
+      codePostal: val("codePostal"),
+      ville: val("ville"),
+      pays: val("pays"),
+      infos: val("infos")
+    },
+    lignes: lignes.map((l) => ({
+      id: l.id,
+      nom: l.produit.nom,
+      marque: l.produit.marque,
+      variante: l.variante,
+      qte: l.qte,
+      prixUnitaire: l.produit.prix,
+      total: Math.round(l.produit.prix * l.qte * 100) / 100
+    })),
+    modeLivraison: t.mode,
+    modeLivraisonNom: t.modeNom,
+    relais: t.mode === "relais"
+      ? {
+          reseau: CFG.livraison.relais.reseau,
+          nom: val("relaisNom"),
+          adresse: val("relaisAdresse")
         }
-        Panier.vider();
-        location.href = "confirmation.html?commande=" + encodeURIComponent(commande.numero);
-      }, 1400);
+      : null,
+    sousTotal: t.sousTotal,
+    livraison: t.livraison,
+    total: t.total,
+    devise: CFG.devise
+  };
+
+  f.dataset.envoiEnCours = "true";
+  boutonPayer.disabled = true;
+  boutonPayer.textContent = "Envoi de votre commande...";
+
+  try {
+    // Préparer les données destinées à Netlify
+    const donnees = new URLSearchParams(new FormData(f));
+
+    // Ne jamais transmettre les données bancaires
+    ["numeroCarte", "cvc", "expiration", "titulaire"].forEach(
+      (champ) => donnees.delete(champ)
+    );
+
+    donnees.set("form-name", "commande");
+    donnees.set("numero_commande", commande.numero);
+    donnees.set("montant_total", String(commande.total));
+    donnees.set("statut", commande.statut);
+
+    // Détails complets de la commande
+    donnees.set(
+      "details_commande",
+      JSON.stringify({
+        numero: commande.numero,
+        date: commande.date,
+        client: commande.client,
+        produits: commande.lignes,
+        livraison: {
+          mode: commande.modeLivraisonNom,
+          relais: commande.relais,
+          frais: commande.livraison
+        },
+        sousTotal: commande.sousTotal,
+        total: commande.total,
+        devise: commande.devise
+      })
+    );
+
+    // Envoi réel vers Netlify Forms
+    const reponse = await fetch("/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: donnees.toString()
     });
+
+    if (!reponse.ok) {
+      throw new Error("Échec de l'envoi vers Netlify.");
+    }
+
+    // Enregistrer également la commande localement
+    if (!window.Commandes.enregistrer(commande)) {
+      throw new Error(
+        "Commande reçue par Netlify, mais erreur d'enregistrement local."
+      );
+    }
+
+    // Effacer les champs bancaires de la page
+    f.numeroCarte.value = "";
+    f.cvc.value = "";
+    f.expiration.value = "";
+    f.titulaire.value = "";
+
+    // Vider le panier
+    Panier.vider();
+
+    // Redirection uniquement après réussite
+    location.href =
+      "confirmation.html?commande=" +
+      encodeURIComponent(commande.numero);
+
+  } catch (erreur) {
+    console.error("Erreur commande :", erreur);
+
+    bandeau.textContent =
+      erreur.message === "Commande reçue par Netlify, mais erreur d'enregistrement local."
+        ? erreur.message
+        : "Impossible d'envoyer votre commande. Vérifiez votre connexion et réessayez.";
+
+    bandeau.classList.add("is-visible");
+
+    f.dataset.envoiEnCours = "false";
+    boutonPayer.disabled = false;
+    libellePayer();
+  }
+});
+
   }
 
   function init() {
