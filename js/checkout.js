@@ -326,12 +326,7 @@ f.addEventListener("submit", async (e) => {
   try {
     // Préparer les données destinées à Netlify
     const donnees = new URLSearchParams(new FormData(f));
-
-    // Ne jamais transmettre les données bancaires
-    ["numeroCarte", "cvc", "expiration", "titulaire"].forEach(
-      (champ) => donnees.delete(champ)
-    );
-
+    
     donnees.set("form-name", "commande");
     donnees.set("numero_commande", commande.numero);
     donnees.set("montant_total", String(commande.total));
