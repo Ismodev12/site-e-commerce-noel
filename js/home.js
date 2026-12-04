@@ -20,6 +20,52 @@
     return out;
   }
 
+  /* Section promo : compte à rebours jusqu'à la fin de l'offre (js/config.js > promo.fin).
+     Se met à jour chaque seconde, se cache tout seul quand l'offre est terminée. */
+  function compteARebours(promo) {
+    const section = $("[data-promo-section]");
+    if (!section) return;
+    if (!promo) { section.hidden = true; return; }
+
+    const fin = new Date(promo.fin).getTime();
+    const taux = Math.round(promo.taux * 100);
+    $("[data-promo-taux]", section).textContent = "-" + taux + " %";
+    const date = $("[data-promo-date]", section);
+    if (date) {
+      const d = new Date(promo.fin);
+      date.textContent = "Fin le " + d.toLocaleDateString(CFG.locale, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }) +
+        " à " + d.toLocaleTimeString(CFG.locale, { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" }).replace(":", " h ");
+    }
+
+    const cases = {};
+    $$("[data-unite]", section).forEach((el) => (cases[el.dataset.unite] = el));
+    const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const deux = (n) => String(n).padStart(2, "0");
+    let precedent = {};
+    let minuteur = null;
+
+    const tic = () => {
+      const reste = Math.max(0, fin - Date.now());
+      if (reste <= 0) { section.hidden = true; clearInterval(minuteur); return; }
+      const s = Math.floor(reste / 1000);
+      const valeurs = { jours: Math.floor(s / 86400), heures: Math.floor((s % 86400) / 3600), minutes: Math.floor((s % 3600) / 60), secondes: s % 60 };
+      Object.keys(valeurs).forEach((u) => {
+        const v = deux(valeurs[u]);
+        if (precedent[u] === v || !cases[u]) return;
+        cases[u].textContent = v;
+        // Petite bascule du chiffre qui change (désactivée si l'utilisateur réduit les animations)
+        if (!reduit && precedent[u] !== undefined && cases[u].animate) {
+          cases[u].animate([{ transform: "translateY(-18%)", opacity: 0.45 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(0.22, 0.61, 0.36, 1)" });
+        }
+      });
+      precedent = Object.fromEntries(Object.keys(valeurs).map((u) => [u, deux(valeurs[u])]));
+      // Texte lisible pour les lecteurs d'écran, sans annoncer chaque seconde
+      $("[data-compte]", section).setAttribute("aria-label", "Temps restant avant la fin de l'offre : " + valeurs.jours + " jours, " + valeurs.heures + " heures et " + valeurs.minutes + " minutes");
+    };
+    tic();
+    if (!section.hidden) minuteur = setInterval(tic, 1000);
+  }
+
   function init() {
     $$("[data-nb-produits]").forEach((el) => (el.textContent = P.length));
 
@@ -32,6 +78,7 @@
         (jours > 1 ? " · <span>plus que " + jours + " jours</span>" : jours === 1 ? " · <span>dernier jour</span>" : "");
       zonePromo.hidden = false;
     }
+    compteARebours(promo);
 
     // Coffrets offerts : mosaïque de photos
     const coffrets = CFG.coffrets || [];

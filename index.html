@@ -49,6 +49,32 @@
       </div>
     </section>
 
+    <!-- Promotion -30 % avec compte à rebours -->
+    <section class="promo-noel" aria-labelledby="promo-titre" data-promo-section>
+      <canvas data-neige aria-hidden="true"></canvas>
+      <div class="conteneur promo-noel__grille">
+        <div class="promo-noel__texte">
+          <span class="promo-noel__script">Offre de Noël</span>
+          <h2 id="promo-titre"><span class="promo-noel__taux" data-promo-taux>-30 %</span> sur toute la boutique</h2>
+          <p>Jusqu'au <strong>24 décembre à minuit</strong>, tous nos cadeaux sont à -30 %, sans code et sans minimum d'achat. La remise est déjà appliquée sur chaque prix, et votre coffret personnalisé reste offert.</p>
+          <a class="btn btn--clair" href="boutique.html">J'en profite</a>
+        </div>
+        <div class="promo-noel__compteur">
+          <p class="promo-noel__fin">L'offre se termine dans</p>
+          <div class="compte" role="timer" aria-label="Temps restant avant la fin de l'offre" data-compte>
+            <div class="compte__case"><span class="compte__nombre" data-unite="jours">00</span><span class="compte__unite">jours</span></div>
+            <span class="compte__sep" aria-hidden="true">:</span>
+            <div class="compte__case"><span class="compte__nombre" data-unite="heures">00</span><span class="compte__unite">heures</span></div>
+            <span class="compte__sep" aria-hidden="true">:</span>
+            <div class="compte__case"><span class="compte__nombre" data-unite="minutes">00</span><span class="compte__unite">minutes</span></div>
+            <span class="compte__sep" aria-hidden="true">:</span>
+            <div class="compte__case"><span class="compte__nombre" data-unite="secondes">00</span><span class="compte__unite">secondes</span></div>
+          </div>
+          <p class="promo-noel__date" data-promo-date>Fin le jeudi 24 décembre 2026 à 23 h 59</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Réassurance -->
     <section class="reassurance" id="livraison" aria-label="Nos engagements">
       <div class="conteneur reassurance__grille" data-reassurance></div>

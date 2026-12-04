@@ -1021,3 +1021,59 @@ fieldset.form-bloc legend h2 { margin: 0; }
   .coffret-choix__texte small { display: none; }
   .badge-promo { min-width: 2.6rem; height: 2.6rem; font-size: 0.75rem; top: 8px; right: 8px; }
 }
+
+/* ---------- Section promotion avec compte à rebours ---------- */
+.promo-noel {
+  position: relative; overflow: hidden; color: #fff; padding: clamp(56px, 8vw, 104px) 0;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(242, 207, 134, 0.22) 0%, rgba(242, 207, 134, 0) 45%),
+    radial-gradient(circle at 10% 90%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 40%),
+    linear-gradient(135deg, var(--rouge) 0%, var(--rouge-2) 100%);
+}
+.promo-noel::before, .promo-noel::after { content: ""; position: absolute; left: 0; right: 0; height: 8px; background: var(--sucre-orge); }
+.promo-noel::before { top: 0; }
+.promo-noel::after { bottom: 0; }
+.promo-noel > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.promo-noel__grille { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.promo-noel__texte { display: grid; gap: 18px; justify-items: start; }
+.promo-noel__script { font-family: var(--script); font-size: clamp(2.4rem, 1.6rem + 2.4vw, 3.6rem); line-height: 1; color: var(--champagne-clair); }
+.promo-noel h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.9rem, 1.2rem + 2vw, 3rem); line-height: 1.08; }
+.promo-noel__taux {
+  display: block; font-weight: 800; font-size: clamp(4.5rem, 2.5rem + 7vw, 8.5rem); line-height: 0.9; letter-spacing: -0.03em;
+  color: #fff; text-shadow: 0 8px 30px rgba(60, 4, 12, 0.35);
+}
+.promo-noel p { color: rgba(255, 255, 255, 0.88); max-width: 46ch; }
+.promo-noel strong { color: #fff; }
+.promo-noel .btn--clair { --bg: var(--champagne-clair); --fg: var(--rouge-2); --bd: var(--champagne-clair); }
+.promo-noel .btn--clair:hover { --bg: #fff; --bd: #fff; }
+
+.promo-noel__compteur {
+  display: grid; justify-items: center; gap: 16px; padding: clamp(24px, 3vw, 36px);
+  background: rgba(255, 248, 239, 0.1); border: 1px solid rgba(255, 248, 239, 0.25); border-radius: 18px;
+}
+.promo-noel__fin { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--champagne-clair); }
+.promo-noel__date { font-size: 0.85rem; color: rgba(255, 255, 255, 0.75); text-align: center; }
+.compte { display: flex; align-items: flex-start; justify-content: center; gap: clamp(6px, 1vw, 12px); }
+.compte__case {
+  display: grid; justify-items: center; gap: 8px; min-width: clamp(64px, 7vw, 96px); padding: 14px 8px 12px; border-radius: 12px;
+  background: var(--ivoire); color: var(--rouge-2); box-shadow: 0 14px 28px -16px rgba(40, 4, 10, 0.7);
+}
+.compte__nombre {
+  display: block; font-family: var(--serif); font-weight: 800; font-size: clamp(2rem, 1.3rem + 2.2vw, 3.2rem); line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.compte__unite { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--taupe); }
+.compte__sep { font-family: var(--serif); font-weight: 800; font-size: clamp(1.6rem, 1rem + 1.6vw, 2.4rem); line-height: 1; color: var(--champagne-clair); padding-top: clamp(14px, 1.5vw, 20px); }
+
+@media (max-width: 820px) {
+  .promo-noel__grille { grid-template-columns: 1fr; }
+  .promo-noel__texte { justify-items: center; text-align: center; }
+  .promo-noel p { margin: 0 auto; }
+}
+@media (max-width: 600px) {
+  .compte__sep { display: none; }
+  .promo-noel__compteur { padding: 20px 12px; }
+  .compte { gap: 6px; width: 100%; }
+  .compte__case { flex: 1; min-width: 0; padding: 12px 4px 10px; }
+  .compte__unite { font-size: 0.75rem; letter-spacing: 0; }
+}
