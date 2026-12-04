@@ -1,0 +1,183 @@
+/* =========================================================
+   Maison Givre · Adaptations responsive
+   Paliers : 1200 · 1024 (tablette paysage) · 820 (tablette) · 600 (mobile) · 380
+   ========================================================= */
+
+@media (max-width: 1200px) {
+  .grille-produits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer__grille { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+  .footer__contact { grid-column: 1 / -1; }
+  .nav__liste { gap: 18px; }
+  .nav__lien { font-size: 0.75rem; letter-spacing: 0.06em; }
+}
+
+@media (max-width: 1024px) {
+  :root { --header-h: 80px; }
+  .logo__image { height: 64px; }
+  .nav { display: none; }
+  .burger { display: inline-grid; }
+  .header__inner { grid-template-columns: auto 1fr auto; }
+  .logo { justify-self: center; grid-column: 2; }
+  .burger { grid-column: 1; grid-row: 1; }
+  .actions { grid-column: 3; }
+
+  .action--compte { display: none; }
+
+  .reassurance__grille { grid-template-columns: repeat(2, 1fr); }
+  .reassurance__item:nth-child(3) { border-left: 0; padding-left: 0; }
+  .reassurance__item:nth-child(n+3) { border-top: 1px solid var(--filet); }
+
+  .idees { grid-template-columns: 1fr; }
+  .idees__intro { position: static; }
+  .coeurs { grid-template-columns: 1fr; }
+  .vedette { min-height: 560px; }
+
+  .boutique { grid-template-columns: 1fr; }
+  .btn-filtres { display: inline-flex; }
+  .filtres {
+    position: fixed; z-index: 95; top: 0; right: 0; bottom: 0; width: min(360px, 90vw); max-height: none; touch-action: pan-y;
+    background: var(--ivoire); padding: 0 18px 24px; transform: translateX(102%); transition: transform 0.45s var(--ease), visibility 0s linear 0.45s;
+    visibility: hidden;
+  }
+  .filtres.is-open { transform: none; visibility: visible; transition: transform 0.45s var(--ease); box-shadow: -20px 0 60px -30px rgba(0, 0, 0, 0.4); }
+  .filtres__tete { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: var(--ivoire); padding: 14px 0; margin-bottom: 8px; border-bottom: 1px solid var(--filet); z-index: 1; }
+  .filtres__tete h2 { font-family: var(--serif); font-size: 1.6rem; font-weight: 500; color: var(--sapin); }
+  .filtres__voile { display: block; position: fixed; inset: 0; z-index: 94; background: rgba(21, 41, 31, 0.45); opacity: 0; pointer-events: none; transition: opacity 0.35s; }
+  .filtres__voile.is-open { opacity: 1; pointer-events: auto; }
+
+  .fiche { grid-template-columns: 1fr; }
+  .galerie { position: static; }
+  .panier-page, .commande { grid-template-columns: 1fr; }
+  .recap { position: static; }
+  .commande .recap { order: -1; }
+  .apercu { grid-template-columns: 1fr; }
+  .apercu .fiche__infos { padding: 8px 24px 28px; }
+  .apercu .galerie__principale { aspect-ratio: auto; height: min(52vh, 440px); }
+}
+
+@media (max-width: 820px) {
+  .categories { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 210px; }
+  .cat:first-child { grid-column: span 2; grid-row: span 1; min-height: 280px; }
+  .newsletter { grid-template-columns: 1fr; }
+  .newsletter__visuel { aspect-ratio: 16 / 9; }
+  .footer__grille { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .footer__marque { grid-column: 1 / -1; }
+  .section--sapin .grille-produits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .banniere::after { background: linear-gradient(0deg, rgba(13, 26, 19, 0.88) 0%, rgba(13, 26, 19, 0.5) 55%, rgba(13, 26, 19, 0.2) 100%); }
+  .banniere { align-items: flex-end; min-height: 560px; }
+  .banniere .conteneur { justify-content: flex-start; }
+  .commande-item summary { grid-template-columns: 1fr auto 20px; }
+  .commande-item summary > span:nth-of-type(1), .commande-item summary > span:nth-of-type(2) { display: none; }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 0.9375rem; }
+  .annonce { font-size: 0.75rem; letter-spacing: 0.1em; height: 34px; }
+  .header__inner { gap: 4px; }
+
+  .action { width: 42px; height: 42px; }
+
+  .hero { min-height: 640px; }
+  .hero__media img { object-position: 70% 50%; }
+  .hero__media::after { background: linear-gradient(0deg, rgba(13, 26, 19, 0.92) 0%, rgba(13, 26, 19, 0.6) 55%, rgba(13, 26, 19, 0.25) 100%); }
+  .hero__contenu { padding-top: 160px; padding-bottom: 40px; }
+  .hero__boutons .btn { flex: 1 1 100%; }
+  .hero__preuves { gap: 14px 24px; margin-top: 32px; }
+  .hero__preuves > div { flex: 1 1 40%; }
+
+  .reassurance__grille { grid-template-columns: 1fr; }
+  .reassurance__item { border-left: 0; padding: 16px 0; border-top: 1px solid var(--filet); }
+  .reassurance__item:first-child { border-top: 0; }
+
+  .grille-produits, .section--sapin .grille-produits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+  .carte__media img { padding: 10%; }
+  .carte__nom { font-size: 1.05rem; }
+  .carte__apercu { display: none; }
+  .carte__ajout { min-height: 40px; font-size: 0.75rem; letter-spacing: 0.1em; }
+  .carte__pied { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .badge { top: 8px; left: 8px; height: 22px; padding: 0 7px; font-size: 0.75rem; letter-spacing: 0.08em; }
+
+  .categories { grid-auto-rows: 170px; gap: 10px; }
+  .cat__texte { padding: 14px; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .cat__accroche { display: none; }
+  .cat:first-child .cat__accroche { display: block; }
+
+  .onglets { flex-wrap: nowrap; overflow-x: auto; gap: 22px; scrollbar-width: none; margin-right: calc(var(--gouttiere) * -1); padding-right: var(--gouttiere); }
+  .onglets::-webkit-scrollbar { display: none; }
+  .onglet { white-space: nowrap; }
+
+  .vedette { min-height: 0; grid-template-rows: 300px auto; }
+  .vedette__texte { padding: 22px 18px; }
+  .coeurs__liste { gap: 10px; }
+  .mini__texte { padding: 10px 12px 12px; }
+  .mini__texte strong { font-size: 1rem; }
+
+  .banniere__texte { padding: 48px 0 40px; }
+  .footer { padding-top: 56px; }
+  .footer__grille { grid-template-columns: 1fr; gap: 28px; }
+
+  .barre-outils { align-items: stretch; }
+  .barre-outils__droite { width: 100%; }
+  .barre-outils__droite .select { flex: 1; }
+  .barre-outils__droite .select select { width: 100%; }
+
+  .galerie { grid-template-columns: 1fr; }
+  .galerie__vignettes { grid-auto-flow: column; grid-auto-columns: 64px; order: 2; overflow-x: auto; }
+  .fiche__achat .quantite { width: 100%; justify-content: space-between; }
+  .fiche__achat .quantite button { width: 52px; }
+  .fiche__achat .btn { flex-basis: 100%; }
+
+  .champs { grid-template-columns: 1fr; }
+  .grille-2 { grid-template-columns: 1fr; }
+  .panier-liste .ligne { grid-template-columns: 88px 1fr; }
+  .panier-liste .ligne__media { width: 88px; height: 108px; }
+  .recap { padding: 20px 16px; }
+  .tableau { font-size: 0.8125rem; }
+  .tableau th:nth-child(2), .tableau td:nth-child(2) { display: none; }
+  .toasts { right: 16px; left: 16px; bottom: 16px; width: auto; }
+  .apercu .galerie { padding: 16px; }
+  .modale { padding: 0; align-items: end; }
+  .modale__boite { max-height: 92vh; opacity: 1; transform: translateY(100%); transform-origin: 50% 100%; border-radius: 16px 16px 0 0;
+    transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0.5s; visibility: hidden; }
+  .modale.is-open .modale__boite { transform: none; visibility: visible; transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1); }
+  .modale__poignee { display: flex; justify-content: center; position: sticky; top: 0; z-index: 4; padding: 10px 0 14px; background: var(--ivoire); touch-action: none; cursor: grab; }
+  .modale__poignee span { width: 44px; height: 5px; border-radius: 3px; background: rgba(43, 28, 22, 0.25); }
+  .modale__fermer { top: 4px; }
+}
+
+@media (max-width: 380px) {
+  .grille-produits, .section--sapin .grille-produits { gap: 18px 10px; }
+  .carte__nom { font-size: 0.98rem; }
+  .prix__actuel { font-size: 0.92rem; }
+  .hero h1 { font-size: 2.45rem; }
+}
+
+@media (hover: none) {
+  .carte.has-alt:hover .carte__media img.carte__principale { opacity: 1; }
+  .carte.has-alt:hover .carte__media img.carte__alt { opacity: 0; }
+}
+
+/* Touches de Noël */
+@media (max-width: 1024px) {
+  .logo__script { font-size: 2.3rem; }
+  .logo__etoile { width: 28px; height: 28px; }
+}
+@media (max-width: 820px) {
+  .banniere-noel { grid-template-columns: 1fr; }
+  .banniere-noel__photo { min-height: 300px; }
+}
+@media (max-width: 600px) {
+  .logo__script { font-size: 2.05rem; }
+  .logo__sous { font-size: 7px; letter-spacing: 0.26em; }
+  .logo__etoile { width: 24px; height: 24px; }
+  .logo__marque { gap: 6px; }
+  .hero { display: block; min-height: 0; background: var(--rouge-2); }
+  .hero__media { position: relative; height: 330px; overflow: hidden; }
+  .hero__media img { object-position: 72% 30%; }
+  .hero__media::after { background: linear-gradient(0deg, var(--rouge-2) 0%, rgba(148, 16, 34, 0) 45%); }
+  .hero__contenu { padding-top: 0; margin-top: -40px; padding-bottom: 36px; }
+}
+@media (max-width: 600px) {
+  :root { --header-h: 70px; }
+  .logo__image { height: 54px; }
+}

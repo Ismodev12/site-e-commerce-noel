@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maison Givre · Cadeaux choisis pour Noël 2026</title>
+  <meta name="description" content="Maison Givre, boutique de Noël 2026 : 72 idées cadeaux high-tech, gaming, beauté, mode, maison et jouets, livrés à domicile ou en point relais.">
+  <meta name="theme-color" content="#B8162C">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/images/branding/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/images/branding/icone-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/images/branding/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/images/banners/pere-noel-hero.webp">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="accueil">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <noscript><p class="noscript">Cette boutique a besoin de JavaScript pour afficher le catalogue et le panier.</p></noscript>
+  <div data-site-header></div>
+
+  <main id="contenu">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-titre">
+      <div class="hero__media">
+        <img src="assets/images/banners/pere-noel-hero.webp" alt="Le Père Noël, barbe blanche et bonnet rouge, devant les lumières d'un sapin" width="1920" height="1280" fetchpriority="high">
+      </div>
+      <canvas data-neige aria-hidden="true"></canvas>
+      <div class="conteneur hero__contenu">
+        <div class="hero__texte">
+          <span class="surtitre">Noël 2026 · La sélection</span>
+          <span class="hero__script" aria-hidden="true">Joyeux Noël !</span>
+          <h1 id="hero-titre">Le Père Noël a fait <em>sa liste</em></h1>
+          <p>Consoles, parfums, LEGO, montres ou cocottes : nous avons retenu les cadeaux les plus attendus de la saison, et vérifié chaque prix avant de les glisser sous le sapin.</p>
+          <div class="hero__boutons">
+            <a class="btn" href="boutique.html">Découvrir la boutique</a>
+            <a class="btn btn--ligne-clair" href="#idees-cadeaux">Trouver une idée cadeau</a>
+          </div>
+          <div class="hero__preuves">
+            <div><strong data-nb-produits>72</strong>références sélectionnées</div>
+            <div><strong>9</strong>univers de cadeaux</div>
+            <div><strong data-seuil-livraison>100 €</strong>d'achat pour la livraison offerte</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Réassurance -->
+    <section class="reassurance" id="livraison" aria-label="Nos engagements">
+      <div class="conteneur reassurance__grille" data-reassurance></div>
+    </section>
+
+    <!-- Catégories -->
+    <section class="section" aria-labelledby="cat-titre">
+      <div class="conteneur">
+        <div class="entete-section reveal">
+          <div>
+            <span class="surtitre">Nos univers</span>
+            <h2 class="titre-section" id="cat-titre">Un cadeau pour <em>chaque passion</em></h2>
+          </div>
+          <a class="lien-fleche" href="boutique.html">Tout le catalogue <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="categories reveal" data-categories></div>
+      </div>
+    </section>
+
+    <!-- Sélection -->
+    <section class="section section--lin" aria-labelledby="sel-titre">
+      <div class="conteneur">
+        <div class="entete-section reveal">
+          <div>
+            <span class="surtitre">Les incontournables</span>
+            <h2 class="titre-section" id="sel-titre">La sélection <em>de la saison</em></h2>
+            <p class="chapo">Les produits qui reviennent dans toutes les listes au Père Noël cette année, du dernier jeu Rockstar aux sneakers qu'on voit partout.</p>
+          </div>
+          <a class="lien-fleche" href="boutique.html?tri=pertinence">Voir toute la boutique <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="grille-produits" data-selection></div>
+      </div>
+    </section>
+
+    <!-- Idées cadeaux -->
+    <section class="section section--sapin" id="idees-cadeaux" aria-labelledby="idees-titre">
+      <canvas data-neige aria-hidden="true"></canvas>
+      <div class="conteneur">
+        <div class="entete-section reveal">
+          <div>
+            <span class="surtitre">Le guide</span>
+            <h2 class="titre-section" id="idees-titre">Nos idées <em>cadeaux</em></h2>
+          </div>
+        </div>
+        <div class="onglets" role="tablist" aria-label="Choisir pour qui" data-onglets></div>
+        <div class="idees">
+          <div class="idees__intro" data-idees-intro aria-live="polite"></div>
+          <div class="grille-produits panneau-onglet" role="tabpanel" data-idees-grille></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coups de cœur -->
+    <section class="section" id="coups-de-coeur" aria-labelledby="coeur-titre">
+      <div class="conteneur">
+        <div class="entete-section reveal">
+          <div>
+            <span class="surtitre">Choisis par l'équipe</span>
+            <h2 class="titre-section" id="coeur-titre">Nos coups <em>de cœur</em></h2>
+          </div>
+          <a class="lien-fleche" href="boutique.html?selection=coups-de-coeur">Tous nos coups de cœur <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="coeurs reveal" data-coeurs></div>
+      </div>
+    </section>
+
+    <!-- Bannière -->
+    <section class="banniere-noel" aria-labelledby="ban-titre">
+      <div class="banniere-noel__photo">
+        <img src="assets/images/banners/pere-noel-rouge.webp" alt="Le Père Noël, l'air surpris, ajuste ses lunettes sur un fond rouge" loading="lazy" width="1400" height="933">
+      </div>
+      <div class="banniere-noel__texte">
+        <canvas data-neige aria-hidden="true"></canvas>
+        <div class="reveal">
+          <span class="banniere-noel__script">Ho ho ho !</span>
+          <h2 id="ban-titre">Même le Père Noël n'en revient pas.</h2>
+          <p>Petits prix à glisser dans les chaussettes ou cadeaux d'exception : toute la collection se parcourt par univers, par budget et par envie.</p>
+          <a class="btn btn--clair" href="boutique.html">Explorer la collection</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section section--lin" aria-labelledby="news-titre">
+      <div class="conteneur newsletter">
+        <div class="newsletter__visuel reveal">
+          <img src="assets/images/banners/pere-noel-lettre.webp" alt="Un enfant chuchote son souhait au Père Noël qui lit sa lettre" loading="lazy" width="1200" height="800">
+        </div>
+        <div class="reveal">
+          <span class="surtitre">La lettre de Maison Givre</span>
+          <h2 class="titre-section" id="news-titre">Écrivez-nous <em>votre lettre</em></h2>
+          <p class="chapo" style="margin-top:14px">Une lettre par semaine jusqu'au 24 décembre : nos trouvailles, les retours en stock et quelques conseils pour emballer joliment.</p>
+          <form class="newsletter__form" data-newsletter novalidate>
+            <label class="sr-only" for="news-email">Adresse e-mail</label>
+            <input id="news-email" type="email" name="email" placeholder="Votre adresse e-mail" autocomplete="email" required>
+            <button class="btn" type="submit">Je m'inscris</button>
+          </form>
+          <p class="newsletter__retour" role="status"></p>
+          <p class="newsletter__note">Une lettre par semaine, désinscription en un clic.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "maison-givre",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5520", "--bind", "127.0.0.1", "--directory", "C:/Users/ismael/Desktop/site noel"],
+      "port": 5520
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mes commandes · Maison Givre</title>
+  <meta name="description" content="Suivi de vos commandes Maison Givre.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#B8162C">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/images/branding/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/images/branding/icone-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/images/branding/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="commandes">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <noscript><p class="noscript">Cette boutique a besoin de JavaScript pour afficher le catalogue et le panier.</p></noscript>
+  <div data-site-header></div>
+
+  <main id="contenu">
+    <section class="page-titre">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Mes commandes</span></nav>
+        <span class="surtitre">Suivi de commande</span>
+        <h1 class="titre-section">Mes <em>commandes</em></h1>
+        <p class="chapo">Retrouvez ici le détail de vos commandes.</p>
+      </div>
+    </section>
+    <div class="conteneur">
+      <div class="barre-outils" data-commandes-actions style="margin-top:32px;margin-bottom:0" hidden>
+        <p class="barre-outils__compte" data-commandes-nb></p>
+        <button class="ligne__retirer" type="button" data-commandes-vider><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg> Effacer l'historique</button>
+      </div>
+      <section class="commandes" data-commandes aria-label="Liste des commandes"></section>
+    </div>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>

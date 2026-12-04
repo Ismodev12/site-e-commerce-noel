@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 70" role="img" aria-label="Maison Givre">
+  <!-- Version fichier du logo. Sur le site, le logo est composé en HTML (polices Great Vibes et Nunito). -->
+  <g transform="translate(30 35)" stroke="#B8162C" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M0-20V20M-17.3-10L17.3 10M-17.3 10L17.3-10"/>
+    <path d="M0-13l-4-4M0-13l4-4M0 13l-4 4M0 13l4 4M-11.3-6.5l-5.5 0M-11.3-6.5l-2.7-4.8M11.3 6.5l5.5 0M11.3 6.5l2.7 4.8M-11.3 6.5l-2.7 4.8M-11.3 6.5l-5.5 0M11.3-6.5l2.7-4.8M11.3-6.5l5.5 0"/>
+    <circle r="2.6" fill="#C9973A" stroke="none"/>
+  </g>
+  <text x="64" y="44" font-family="Great Vibes, Brush Script MT, cursive" font-size="44" fill="#B8162C">Givre</text>
+  <text x="66" y="62" font-family="Nunito, Arial, sans-serif" font-size="8" font-weight="800" letter-spacing="3.6" fill="#0F4630">MAISON DE CADEAUX</text>
+</svg>

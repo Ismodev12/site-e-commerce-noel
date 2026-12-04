@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boutique · Maison Givre</title>
+  <meta name="description" content="Toute la sélection Noël 2026 de Maison Givre : filtrez par catégorie, budget et disponibilité.">
+  <meta name="theme-color" content="#B8162C">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/images/branding/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/images/branding/icone-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/images/branding/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="boutique">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <noscript><p class="noscript">Cette boutique a besoin de JavaScript pour afficher le catalogue et le panier.</p></noscript>
+  <div data-site-header></div>
+
+  <main id="contenu">
+    <section class="page-titre">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span aria-current="page" data-fil>Boutique</span></nav>
+        <span class="surtitre" data-surtitre>Noël 2026</span>
+        <h1 class="titre-section" data-titre>Toute la <em>boutique</em></h1>
+        <p class="chapo" data-chapo>Toutes nos idées cadeaux pour Noël 2026.</p>
+      </div>
+    </section>
+
+    <div class="conteneur boutique">
+      <div class="filtres__voile" data-filtres-fermer></div>
+      <aside class="filtres" id="filtres" aria-label="Filtres">
+        <div class="filtres__tete"><h2>Filtrer</h2><button class="fermer" type="button" aria-label="Fermer les filtres" data-filtres-fermer><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <form data-filtres-form>
+          <div class="filtre">
+            <h3><label for="q-boutique">Recherche</label></h3>
+            <div class="champ-recherche">
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input id="q-boutique" type="search" name="q" placeholder="Nom, marque…" autocomplete="off">
+            </div>
+          </div>
+          <fieldset class="filtre" style="border-left:0;border-right:0;border-top:0;margin:0;min-width:0">
+            <legend class="sr-only">Catégories</legend>
+            <h3 aria-hidden="true">Catégories</h3>
+            <div data-filtre-cats></div>
+          </fieldset>
+          <div class="filtre">
+            <h3>Budget</h3>
+            <div class="prix-champs">
+              <label class="sr-only" for="prix-min">Prix minimum</label>
+              <input id="prix-min" type="number" name="min" min="0" step="1" inputmode="numeric" placeholder="Min €">
+              <span aria-hidden="true">à</span>
+              <label class="sr-only" for="prix-max">Prix maximum</label>
+              <input id="prix-max" type="number" name="max" min="0" step="1" inputmode="numeric" placeholder="Max €">
+            </div>
+            <div class="prix-raccourcis" data-raccourcis></div>
+          </div>
+          <fieldset class="filtre" style="border-left:0;border-right:0;border-top:0;margin:0;min-width:0">
+            <legend class="sr-only">Disponibilité</legend>
+            <h3 aria-hidden="true">Disponibilité</h3>
+            <label class="case"><input type="radio" name="dispo" value="tout" checked> Tous les produits</label>
+            <label class="case"><input type="radio" name="dispo" value="achetable"> Disponibles à la commande</label>
+            <label class="case"><input type="radio" name="dispo" value="stock"> En stock, expédition rapide</label>
+          </fieldset>
+          <fieldset class="filtre" style="border-left:0;border-right:0;border-top:0;margin:0;min-width:0">
+            <legend class="sr-only">Sélections</legend>
+            <h3 aria-hidden="true">Sélections</h3>
+            <label class="case"><input type="checkbox" name="coeurs" value="1"> Nos coups de cœur</label>
+            <label class="case"><input type="checkbox" name="tendance" value="1"> Tendance 2026</label>
+            <label class="case"><input type="checkbox" name="promo" value="1"> Prix inférieur au prix de référence</label>
+          </fieldset>
+          <div class="filtre" style="border-bottom:0">
+            <button class="btn btn--ligne btn--plein" type="button" data-reinitialiser>Réinitialiser les filtres</button>
+          </div>
+        </form>
+      </aside>
+
+      <section aria-label="Résultats">
+        <div class="barre-outils">
+          <p class="barre-outils__compte" aria-live="polite" data-compte></p>
+          <div class="barre-outils__droite">
+            <button class="btn btn--ligne btn-filtres" type="button" aria-controls="filtres" aria-expanded="false" data-filtres-ouvrir>Filtres</button>
+            <div class="select">
+              <label class="sr-only" for="tri">Trier par</label>
+              <select id="tri" name="tri" data-tri>
+                <option value="pertinence">Pertinence</option>
+                <option value="nouveautes">Nouveautés</option>
+                <option value="prix-asc">Prix croissant</option>
+                <option value="prix-desc">Prix décroissant</option>
+                <option value="nom">Nom (A à Z)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="filtres-actifs" data-actifs></div>
+        <div class="grille-produits" data-grille></div>
+      </section>
+    </div>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

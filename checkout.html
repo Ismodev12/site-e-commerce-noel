@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commande · Maison Givre</title>
+  <meta name="description" content="Finaliser votre commande Maison Givre.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#B8162C">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/images/branding/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/images/branding/icone-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/images/branding/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="checkout">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <noscript><p class="noscript">Cette boutique a besoin de JavaScript pour afficher le catalogue et le panier.</p></noscript>
+  <div data-site-header></div>
+
+  <main id="contenu">
+    <section class="page-titre">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><a href="panier.html">Panier</a><span aria-hidden="true">/</span><span aria-current="page">Commande</span></nav>
+        <h1 class="titre-section">Finaliser la <em>commande</em></h1>
+      </div>
+    </section>
+    <div class="conteneur commande">
+      <section data-commande-zone aria-label="Formulaire de commande">
+        <div class="etapes" aria-label="Progression"><span><b>1</b>Panier</span><i></i><span class="is-actif" aria-current="step"><b>2</b>Livraison et paiement</span><i></i><span><b>3</b>Confirmation</span></div>
+        <form data-commande-form name="formulaire de commande" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <p class="form-erreur" role="alert"></p>
+          <div class="form-bloc">
+            <h2>Vos coordonnées</h2>
+            <div class="champs">
+              <div class="champ"><label for="prenom" name="Prénom">Prénom <span aria-hidden="true">*</span></label><input id="prenom" name="prenom" autocomplete="given-name" required aria-describedby="err-prenom"><p class="champ__erreur" id="err-prenom"></p></div>
+              <div class="champ"><label for="nom" name="Nom">Nom <span aria-hidden="true">*</span></label><input id="nom" name="nom" autocomplete="family-name" required aria-describedby="err-nom"><p class="champ__erreur" id="err-nom"></p></div>
+              <div class="champ"><label for="email" name="Adresse e-mail">Adresse e-mail <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="err-email"><p class="champ__erreur" id="err-email"></p></div>
+              <div class="champ"><label for="telephone" name="Téléphone">Téléphone <span aria-hidden="true">*</span></label><input id="telephone" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="err-telephone"><p class="champ__erreur" id="err-telephone"></p></div>
+            </div>
+          </div>
+          <fieldset class="form-bloc mode-livraison">
+            <legend><h2>Mode de livraison</h2></legend>
+            <div class="modes" data-modes></div>
+            <div class="relais" data-relais hidden>
+              <p class="relais__aide">Choisissez votre point relais sur le site <a data-relais-lien href="#" target="_blank" rel="noopener">du réseau</a>, puis indiquez-le ci-dessous.</p>
+              <div class="champs">
+                <div class="champ champ--large"><label for="relaisNom" name="Nom du point relais">Nom du point relais <span aria-hidden="true">*</span></label><input id="relaisNom" name="relaisNom" autocomplete="off" placeholder="Ex. Tabac de la Gare" aria-describedby="err-relaisNom"><p class="champ__erreur" id="err-relaisNom"></p></div>
+                <div class="champ champ--large"><label for="relaisAdresse" name="Adresse du point relais">Adresse du point relais <span aria-hidden="true">*</span></label><input id="relaisAdresse" name="relaisAdresse" autocomplete="off" placeholder="Numéro, rue, code postal et ville" aria-describedby="err-relaisAdresse"><p class="champ__erreur" id="err-relaisAdresse"></p></div>
+              </div>
+            </div>
+          </fieldset>
+          <div class="form-bloc">
+            <h2 data-titre-adresse>Adresse de livraison</h2>
+            <div class="champs">
+              <div class="champ champ--large"><label for="adresse" name="Adresse">Adresse <span aria-hidden="true">*</span></label><input id="adresse" name="adresse" autocomplete="street-address" required aria-describedby="err-adresse"><p class="champ__erreur" id="err-adresse"></p></div>
+              <div class="champ"><label for="codePostal" name="Code postal">Code postal <span aria-hidden="true">*</span></label><input id="codePostal" name="codePostal" autocomplete="postal-code" required aria-describedby="err-codePostal"><p class="champ__erreur" id="err-codePostal"></p></div>
+              <div class="champ"><label for="ville" name="Ville">Ville <span aria-hidden="true">*</span></label><input id="ville" name="ville" autocomplete="address-level2" required aria-describedby="err-ville"><p class="champ__erreur" id="err-ville"></p></div>
+              <div class="champ champ--large"><label for="pays" name="Pays">Pays <span aria-hidden="true">*</span></label><select id="pays" name="pays" autocomplete="country-name" required aria-describedby="err-pays"></select><p class="champ__erreur" id="err-pays"></p></div>
+              <div class="champ champ--large"><label for="infos">Informations complémentaires <small style="font-weight:400;color:var(--taupe)">(facultatif)</small></label><textarea id="infos" name="infos" maxlength="500" placeholder="Digicode, étage, message pour un cadeau…" aria-describedby="err-infos"></textarea><p class="champ__erreur" id="err-infos"></p></div>
+            </div>
+          </div>
+          <div class="form-bloc">
+            <h2>Paiement par carte</h2>
+            <!-- Paiement SIMULÉ : aucune donnée n'est transmise. Le numéro complet et le cryptogramme ne sont jamais enregistrés
+                 (seuls la marque et les 4 derniers chiffres le sont). À remplacer par un prestataire (Stripe, PayPal…) avant toute mise en ligne. -->
+            <div class="carte-bancaire">
+              <p class="carte-bancaire__accepte">Cartes acceptées</p>
+              <ul class="carte-bancaire__logos" aria-label="Cartes acceptées : CB, Visa, Mastercard, American Express">
+                <li data-logo="CB"><img src="assets/images/paiement/cartes-bancaires.svg" alt="CB" width="52" height="34"></li>
+                <li data-logo="Visa"><img src="assets/images/paiement/visa.svg" alt="Visa" width="52" height="34"></li>
+                <li data-logo="Mastercard"><img src="assets/images/paiement/mastercard.svg" alt="Mastercard" width="52" height="34"></li>
+                <li data-logo="American Express"><img src="assets/images/paiement/american-express.svg" alt="American Express" width="52" height="34"></li>
+              </ul>
+              <div class="champs">
+                <div class="champ champ--large"><label for="titulaire">Titulaire de la carte <span aria-hidden="true">*</span></label><input id="titulaire" name="titulaire" autocomplete="off" required aria-describedby="err-titulaire"><p class="champ__erreur" id="err-titulaire"></p></div>
+                <div class="champ champ--large"><label for="numeroCarte">Numéro de carte <span aria-hidden="true">*</span></label>
+                  <div class="champ-carte"><input id="numeroCarte" name="numeroCarte" inputmode="numeric" autocomplete="off" placeholder="1234 5678 9012 3456" maxlength="23" required aria-describedby="err-numeroCarte"><span class="champ-carte__marque" data-marque aria-live="polite"></span></div>
+                  <p class="champ__erreur" id="err-numeroCarte"></p></div>
+                <div class="champ"><label for="expiration">Date d'expiration <span aria-hidden="true">*</span></label><input id="expiration" name="expiration" inputmode="numeric" autocomplete="off" placeholder="MM/AA" maxlength="5" required aria-describedby="err-expiration"><p class="champ__erreur" id="err-expiration"></p></div>
+                <div class="champ"><label for="cvc">Cryptogramme (CVC) <span aria-hidden="true">*</span></label><input id="cvc" name="cvc" inputmode="numeric" autocomplete="off" placeholder="123" maxlength="4" required aria-describedby="err-cvc"><p class="champ__erreur" id="err-cvc"></p></div>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn--plein" type="submit" data-payer>Payer et valider la commande</button>
+          <p class="champ__aide" style="margin-top:10px">* Champs obligatoires</p>
+        </form>
+      </section>
+      <aside class="recap" data-commande-recap aria-label="Récapitulatif de la commande"></aside>
+    </div>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
