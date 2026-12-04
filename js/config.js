@@ -57,6 +57,23 @@ window.GIVRE_CONFIG = {
     { nom: "American Express", logo: "american-express" }
   ],
 
+  /* Promotion appliquée à tous les produits. Elle s'arrête d'elle-même après la date de fin.
+     Le prix barré affiché est le prix habituel de la boutique. Mettre actif: false pour la couper. */
+  promo: {
+    actif: true,
+    taux: 0.3,                        // 30 %
+    fin: "2026-12-24T23:59:59+01:00", // jusqu'au 24 décembre inclus (heure de Paris)
+    libelle: "-30 % sur toute la boutique jusqu'au 24 décembre"
+  },
+
+  /* Coffret personnalisé offert avec chaque commande (photos dans assets/images/coffrets/). */
+  coffrets: [
+    { id: "kraft-etiquette", nom: "Kraft & étiquette", texte: "Papier kraft, ficelle sucre d'orge et étiquette écrite à la main.", image: "assets/images/coffrets/kraft-etiquette.webp" },
+    { id: "ecrin-dore", nom: "Écrin doré", texte: "Boîte pailletée or et ruban blanc, pour un cadeau qui brille.", image: "assets/images/coffrets/ecrin-dore.webp" },
+    { id: "noir-ruban-rouge", nom: "Noir & ruban rouge", texte: "Coffret noir mat, ruban de satin rouge : élégant et sobre.", image: "assets/images/coffrets/noir-ruban-rouge.webp" },
+    { id: "rondes-neige", nom: "Boîtes rondes neige", texte: "Boîtes rondes blanches et rubans chocolat, ambiance chalet.", image: "assets/images/coffrets/rondes-neige.webp" }
+  ],
+
   dateVerificationPrix: "2026-12-03",
   devise: "EUR",
   locale: "fr-FR"

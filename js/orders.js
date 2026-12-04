@@ -56,6 +56,7 @@
         "Client : " + c.client.prenom + " " + c.client.nom,
         "Tél. : " + c.client.telephone + " · E-mail : " + c.client.email,
         c.relais ? "Point relais " + c.relais.reseau + " : " + c.relais.nom + ", " + c.relais.adresse : "Livraison : " + c.client.adresse + ", " + c.client.codePostal + " " + c.client.ville + ", " + c.client.pays,
+        c.coffret ? "Coffret offert : " + c.coffret.nom + (c.coffret.pour ? ", pour " + c.coffret.pour : "") + (c.coffret.message ? ", message : « " + c.coffret.message + " »" : "") : "",
         c.client.infos ? "Remarque : " + c.client.infos : ""
       ].filter((x, i, a) => !(x === "" && a[i - 1] === "")).join("\n").trim();
     },
@@ -90,6 +91,18 @@
   }
 
   /* Moyen de paiement : seuls la marque et les 4 derniers chiffres sont conservés. */
+  /* Coffret cadeau offert choisi par le client. */
+  function coffretHtml(c, G) {
+    const k = c.coffret;
+    if (!k) return "";
+    const conf = (CFG.coffrets || []).find((x) => x.id === k.id);
+    return '<div class="coffret-recap">' + (conf ? '<img src="' + G.esc(conf.image) + '" alt="" loading="lazy">' : "") +
+      '<div><p class="adresse"><strong>' + G.esc(k.nom) + "</strong> · offert</p>" +
+      (k.pour ? '<p class="adresse">Pour : ' + G.esc(k.pour) + "</p>" : "") +
+      (k.de ? '<p class="adresse">De la part de : ' + G.esc(k.de) + "</p>" : "") +
+      (k.message ? '<p class="coffret-recap__message">« ' + G.esc(k.message) + " »</p>" : "") + "</div></div>";
+  }
+
   function paiement(c, G) {
     const p = c.paiement;
     if (!p) return "";
@@ -138,6 +151,7 @@
       '<div class="carte-info"><h2>Récapitulatif</h2>' + tableau(c, G) + "</div>" +
       '<div class="grille-2"><div class="carte-info"><h2>Livraison</h2>' + adresse(c, G) + "</div>" +
       (c.paiement ? '<div class="carte-info"><h2>Paiement</h2>' + paiement(c, G) + "</div>" : "") + "</div>" +
+      (c.coffret ? '<div class="carte-info"><h2>Votre coffret cadeau offert</h2>' + coffretHtml(c, G) + "</div>" : "") +
       '<div class="carte-info"><h2>Et maintenant ?</h2><p style="font-size:14px;color:var(--taupe)">Délai de livraison indicatif : ' + G.esc(CFG.livraison.delai) + ".</p>" +
       '<a class="btn btn--ligne" href="commandes.html">Mes commandes</a><a class="lien-fleche" href="boutique.html">Continuer mes achats ' + G.icone("fleche") + "</a></div>";
   }
@@ -164,7 +178,8 @@
             '<span><span class="etiquette">' + G.esc(c.statut) + '</span></span><span class="montant">' + G.euro(c.total) + "</span></summary>" +
             '<div class="detail">' + tableau(c, G) +
             '<div class="grille-2"><div><h3 class="surtitre" style="margin-bottom:10px">Livraison</h3>' + adresse(c, G) + "</div><div>" +
-            (c.paiement ? '<h3 class="surtitre" style="margin-bottom:10px">Paiement</h3>' + paiement(c, G) : "") + blocWhatsapp(c, G) + "</div></div></div></details>";
+            (c.paiement ? '<h3 class="surtitre" style="margin-bottom:10px">Paiement</h3>' + paiement(c, G) : "") +
+            (c.coffret ? '<h3 class="surtitre" style="margin:16px 0 10px">Coffret offert</h3>' + coffretHtml(c, G) : "") + blocWhatsapp(c, G) + "</div></div></div></details>";
         })
         .join("");
     };

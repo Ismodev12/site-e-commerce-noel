@@ -73,6 +73,12 @@
     return '<span class="badge ' + cls + '">' + esc(p.badge) + "</span>";
   }
 
+  /* Pastille de remise, coin haut droit de la photo. */
+  function promoHtml(p) {
+    if (!p.enPromo || !achetable(p)) return "";
+    return '<span class="badge-promo" aria-label="Remise de ' + Math.round(DATA.promo.taux * 100) + ' %">-' + Math.round(DATA.promo.taux * 100) + " %</span>";
+  }
+
   function prixHtml(p) {
     const ref = p.prixReference && p.prixReference > p.prix
       ? '<s class="prix__ref" title="Prix de référence">' + euro(p.prixReference) + "</s>"
@@ -94,7 +100,7 @@
     return (
       '<article class="carte' + (alt ? " has-alt" : "") + '">' +
       '<a class="carte__media" href="' + url + '" aria-label="' + esc(p.marque + " " + p.nom) + '">' +
-      badgeHtml(p) +
+      badgeHtml(p) + promoHtml(p) +
       '<img class="carte__principale" src="' + esc(p.images[0]) + '" alt="' + esc(p.marque + " " + p.nom) + '" loading="lazy" decoding="async" width="800" height="1000">' +
       (alt ? '<img class="carte__alt" src="' + esc(alt) + '" alt="" loading="lazy" decoding="async" width="800" height="1000">' : "") +
       "</a>" +
@@ -148,7 +154,7 @@
     return (
       '<div class="galerie' + (imgs.length < 2 ? " galerie--seule" : "") + '" data-galerie>' +
       '<div class="galerie__vignettes">' + vignettes + "</div>" +
-      '<div class="galerie__principale">' + badgeHtml(p) +
+      '<div class="galerie__principale">' + badgeHtml(p) + promoHtml(p) +
       '<img src="' + esc(imgs[0]) + '" alt="' + esc(p.marque + " " + p.nom) + '" data-galerie-img width="1000" height="1000">' +
       '<button class="galerie__nav galerie__nav--prec" type="button" data-galerie-pas="-1" aria-label="Photo précédente">' + icone("gauche") + "</button>" +
       '<button class="galerie__nav galerie__nav--suiv" type="button" data-galerie-pas="1" aria-label="Photo suivante">' + icone("droite") + "</button>" +
@@ -280,6 +286,8 @@
   function annonce() {
     const l = CFG.livraison;
     const msgs = [
+      ...(DATA.promo ? [DATA.promo.libelle] : []),
+      ...(CFG.coffrets && CFG.coffrets.length ? ["Coffret cadeau personnalisé offert avec chaque commande"] : []),
       "La magie de Noël commence ici",
       l.seuilGratuit != null ? "Livraison offerte dès " + euro(l.seuilGratuit) + " d'achat" : "Livraison standard " + euro(l.standard),
       ...(l.relais && l.relais.actif ? ["Point relais " + l.relais.reseau + " à " + euro(l.relais.prix) + (l.relais.seuilGratuit != null ? ", offert dès " + euro(l.relais.seuilGratuit) : "")] : []),

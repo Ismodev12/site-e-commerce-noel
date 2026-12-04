@@ -22,6 +22,25 @@
 
   function init() {
     $$("[data-nb-produits]").forEach((el) => (el.textContent = P.length));
+
+    // Promotion en cours : bandeau dans le hero, avec le nombre de jours restants
+    const promo = DATA.promo;
+    const zonePromo = $("[data-promo]");
+    if (promo && zonePromo) {
+      const jours = Math.max(0, Math.ceil((new Date(promo.fin).getTime() - Date.now()) / 86400000));
+      zonePromo.innerHTML = "<strong>-" + Math.round(promo.taux * 100) + " %</strong> sur toute la boutique jusqu'au 24 décembre" +
+        (jours > 1 ? " · <span>plus que " + jours + " jours</span>" : jours === 1 ? " · <span>dernier jour</span>" : "");
+      zonePromo.hidden = false;
+    }
+
+    // Coffrets offerts : mosaïque de photos
+    const coffrets = CFG.coffrets || [];
+    const zoneCoffrets = $("[data-coffret-photos]");
+    if (!coffrets.length) { const s = $("[data-coffret-section]"); if (s) s.hidden = true; }
+    else if (zoneCoffrets) {
+      zoneCoffrets.innerHTML = coffrets.slice(0, 4).map((c) =>
+        '<figure class="coffret-offert__photo"><img src="' + esc(c.image) + '" alt="Coffret ' + esc(c.nom) + '" loading="lazy" width="1000" height="666"><figcaption>' + esc(c.nom) + "</figcaption></figure>").join("");
+    }
     $$("[data-seuil-livraison]").forEach((el) => {
       if (CFG.livraison.seuilGratuit != null) el.textContent = euro(CFG.livraison.seuilGratuit).replace(",00", "");
       else el.parentElement.hidden = true;
@@ -32,7 +51,7 @@
     const items = [
       ["camion", l.seuilGratuit != null ? "Livraison offerte dès " + euro(l.seuilGratuit) : "Livraison " + euro(l.standard), "Sinon " + euro(l.standard) + ", " + l.delai + "."],
       ...(l.relais && l.relais.actif ? [["magasin", "Point relais dès " + euro(l.relais.prix), l.relais.seuilGratuit != null ? "Offert dès " + euro(l.relais.seuilGratuit) + " d'achat." : l.relais.reseau + "."]] : []),
-      ["cadeau", "Sélection resserrée", P.length + " références choisies, pas un catalogue infini."],
+      (CFG.coffrets && CFG.coffrets.length ? ["cadeau", "Coffret personnalisé offert", "Avec une carte écrite à la main, pour chaque commande."] : ["cadeau", "Sélection resserrée", P.length + " références choisies, pas un catalogue infini."]),
       ["bouclier", "Stocks affichés honnêtement", "Un produit en rupture n'est jamais proposé à l'achat."]
     ];
     $("[data-reassurance]").innerHTML = items

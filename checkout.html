@@ -56,6 +56,16 @@
               </div>
             </div>
           </fieldset>
+          <fieldset class="form-bloc coffret" data-coffret-bloc>
+            <legend><h2>Votre coffret cadeau <em class="offert-mot">offert</em></h2></legend>
+            <p class="coffret__intro">Chaque commande est préparée dans un coffret de Noël, avec une carte écrite à la main. Choisissez votre style :</p>
+            <div class="coffrets" data-coffrets></div>
+            <div class="champs coffret__perso">
+              <div class="champ"><label for="coffretPour">Pour <small style="font-weight:400;color:var(--taupe)">(facultatif)</small></label><input id="coffretPour" name="coffretPour" maxlength="40" placeholder="Ex. Léa" autocomplete="off" aria-describedby="err-coffretPour"><p class="champ__erreur" id="err-coffretPour"></p></div>
+              <div class="champ"><label for="coffretDe">De la part de <small style="font-weight:400;color:var(--taupe)">(facultatif)</small></label><input id="coffretDe" name="coffretDe" maxlength="40" placeholder="Ex. Papa et Maman" autocomplete="off" aria-describedby="err-coffretDe"><p class="champ__erreur" id="err-coffretDe"></p></div>
+              <div class="champ champ--large"><label for="coffretMessage">Message sur la carte <small style="font-weight:400;color:var(--taupe)">(facultatif, <span data-coffret-reste>180</span> caractères restants)</small></label><textarea id="coffretMessage" name="coffretMessage" maxlength="180" placeholder="Joyeux Noël ! Avec tout notre amour…" aria-describedby="err-coffretMessage"></textarea><p class="champ__erreur" id="err-coffretMessage"></p></div>
+            </div>
+          </fieldset>
           <div class="form-bloc">
             <h2 data-titre-adresse>Adresse de livraison</h2>
             <div class="champs">

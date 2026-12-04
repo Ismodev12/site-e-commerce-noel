@@ -953,3 +953,71 @@ fieldset.form-bloc legend h2 { margin: 0; }
 .merci p + p { margin-top: 8px; }
 .merci strong { color: #fff; }
 @media (max-width: 600px) { .merci { grid-template-columns: 1fr; padding: 20px; } }
+
+/* ---------- Promotion ---------- */
+.badge-promo {
+  position: absolute; top: 12px; right: 12px; z-index: 2;
+  display: inline-grid; place-items: center; min-width: 3.2rem; height: 3.2rem; padding: 0 6px; border-radius: 50%;
+  background: var(--rouge); color: #fff; font-weight: 800; font-size: 0.9rem; letter-spacing: 0.02em;
+  box-shadow: 0 6px 14px -6px rgba(148, 16, 34, 0.6); transform: rotate(-8deg);
+}
+.galerie__principale .badge-promo { min-width: 4rem; height: 4rem; font-size: 1.05rem; top: 16px; right: 16px; }
+.prix__ref { color: var(--taupe); }
+.hero__promo {
+  display: inline-block; margin-bottom: 18px; padding: 8px 18px; border-radius: 40px; line-height: 1.5;
+  background: var(--champagne-clair); color: var(--rouge-2); font-weight: 700; font-size: 0.95rem;
+}
+.hero__promo strong { font-size: 1.1rem; font-weight: 800; }
+.hero__promo span { font-weight: 600; opacity: 0.85; }
+
+/* ---------- Coffret offert : accueil ---------- */
+.coffret-offert__grille { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.coffret-offert__texte { display: grid; gap: 16px; justify-items: start; }
+.coffret-offert__points { display: grid; gap: 8px; margin: 4px 0 8px; }
+.coffret-offert__points li { position: relative; padding-left: 26px; }
+.coffret-offert__points li::before { content: ""; position: absolute; left: 0; top: 2px; width: 18px; height: 18px; background: url("../assets/images/branding/houx.svg") center / contain no-repeat; }
+.coffret-offert__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.coffret-offert__photo { position: relative; margin: 0; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: var(--lin-2); }
+.coffret-offert__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+.coffret-offert__photo:hover img { transform: scale(1.05); }
+.coffret-offert__photo figcaption {
+  position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 20px;
+  background: rgba(255, 248, 239, 0.92); color: var(--sapin); font-size: 0.78rem; font-weight: 800;
+}
+
+/* ---------- Coffret offert : commande ---------- */
+.offert-mot { font-family: var(--script); font-style: normal; font-weight: 400; color: var(--rouge); font-size: 1.3em; }
+.coffret__intro { color: var(--taupe); margin-bottom: 14px; }
+.coffrets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.coffret-choix {
+  position: relative; display: grid; grid-template-rows: auto 1fr; border: 1.5px solid var(--filet); border-radius: 10px; overflow: hidden;
+  background: var(--blanc); cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s, transform 80ms ease-out;
+}
+.coffret-choix:hover { border-color: rgba(184, 22, 44, 0.45); }
+.coffret-choix:active { transform: scale(0.99); }
+.coffret-choix.is-actif { border-color: var(--rouge); box-shadow: 0 0 0 3px rgba(184, 22, 44, 0.12); }
+.coffret-choix input { position: absolute; top: 10px; left: 10px; z-index: 1; appearance: none; -webkit-appearance: none; width: 22px; height: 22px; margin: 0; border-radius: 50%; border: 2px solid #fff; background: rgba(43, 28, 22, 0.35); display: grid; place-items: center; }
+.coffret-choix input:checked { background: var(--rouge); }
+.coffret-choix input:checked::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+.coffret-choix input:focus-visible { outline: 2px solid var(--champagne); outline-offset: 2px; }
+.coffret-choix__photo { aspect-ratio: 3 / 2; overflow: hidden; background: var(--lin-2); }
+.coffret-choix__photo img { width: 100%; height: 100%; object-fit: cover; }
+.coffret-choix__texte { display: grid; gap: 2px; padding: 10px 12px 12px; }
+.coffret-choix__texte strong { font-size: 0.95rem; color: var(--sapin); }
+.coffret-choix__texte small { font-size: 0.8rem; color: var(--taupe); line-height: 1.4; }
+.coffret-choix__prix { position: absolute; top: 10px; right: 10px; padding: 3px 9px; border-radius: 20px; background: var(--succes); color: #fff; font-size: 0.75rem; font-weight: 800; }
+.coffret__perso { margin-top: 4px; }
+
+/* Récapitulatif du coffret (confirmation, historique) */
+.coffret-recap { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: start; }
+.coffret-recap img { width: 96px; height: 72px; object-fit: cover; border-radius: 8px; }
+.coffret-recap__message { margin-top: 6px; font-family: var(--script); font-size: 1.5rem; line-height: 1.2; color: var(--rouge); }
+
+@media (max-width: 820px) {
+  .coffret-offert__grille { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .coffrets { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .coffret-choix__texte small { display: none; }
+  .badge-promo { min-width: 2.6rem; height: 2.6rem; font-size: 0.75rem; top: 8px; right: 8px; }
+}

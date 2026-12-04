@@ -709,11 +709,22 @@
   ];
 
   const DATE = "2026-12-03";
+
+  // Promotion globale (js/config.js) : remise appliquée ici, une seule fois, pour tout le site.
+  const PROMO = (window.GIVRE_CONFIG && window.GIVRE_CONFIG.promo) || null;
+  const promoActive = !!(PROMO && PROMO.actif && PROMO.taux > 0 && Date.now() <= new Date(PROMO.fin).getTime());
+
   P.forEach((p, i) => {
     p.dateVerification = DATE;
     p.ordre = i; // pertinence éditoriale
     p.coupDeCoeur = !!p.coupDeCoeur;
+    if (promoActive) {
+      p.prixAvantPromo = p.prix;
+      p.prix = Math.round(p.prix * (1 - PROMO.taux) * 100) / 100;
+      p.prixReference = p.prixAvantPromo; // le prix barré devient le prix habituel de la boutique
+      p.enPromo = true;
+    }
   });
 
-  window.GIVRE_DATA = { categories: CATEGORIES, statuts: STATUTS, produits: P };
+  window.GIVRE_DATA = { categories: CATEGORIES, statuts: STATUTS, produits: P, promo: promoActive ? PROMO : null };
 })();

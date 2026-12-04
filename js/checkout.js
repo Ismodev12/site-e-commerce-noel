@@ -239,6 +239,25 @@
     document.addEventListener("panier:change", rendreModes);
     rendreModes();
 
+    // Coffret personnalisé offert : choix du style, destinataire, message
+    const coffrets = CFG.coffrets || [];
+    const zoneCoffrets = G.$("[data-coffrets]");
+    if (!coffrets.length) {
+      G.$("[data-coffret-bloc]").hidden = true;
+    } else {
+      zoneCoffrets.innerHTML = coffrets.map((c, i) =>
+        '<label class="coffret-choix' + (i === 0 ? " is-actif" : "") + '"><input type="radio" name="coffret" value="' + G.esc(c.id) + '"' + (i === 0 ? " checked" : "") + ">" +
+        '<span class="coffret-choix__photo"><img src="' + G.esc(c.image) + '" alt="" loading="lazy" width="1000" height="666"></span>' +
+        '<span class="coffret-choix__texte"><strong>' + G.esc(c.nom) + "</strong><small>" + G.esc(c.texte) + "</small></span>" +
+        '<span class="coffret-choix__prix">Offert</span></label>').join("");
+      zoneCoffrets.addEventListener("change", (e) => {
+        if (e.target.name !== "coffret") return;
+        G.$$(".coffret-choix", zoneCoffrets).forEach((l) => l.classList.toggle("is-actif", l.contains(e.target)));
+      });
+      const reste = G.$("[data-coffret-reste]");
+      f.coffretMessage.addEventListener("input", () => { reste.textContent = String(180 - f.coffretMessage.value.length); });
+    }
+
     
 f.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -313,6 +332,10 @@ f.addEventListener("submit", async (e) => {
           adresse: val("relaisAdresse")
         }
       : null,
+    coffret: (() => {
+      const choisi = (CFG.coffrets || []).find((c) => f.coffret && c.id === f.coffret.value);
+      return choisi ? { id: choisi.id, nom: choisi.nom, pour: val("coffretPour"), de: val("coffretDe"), message: val("coffretMessage") } : null;
+    })(),
     sousTotal: t.sousTotal,
     livraison: t.livraison,
     total: t.total,
@@ -345,6 +368,7 @@ f.addEventListener("submit", async (e) => {
           relais: commande.relais,
           frais: commande.livraison
         },
+        coffret: commande.coffret,
         sousTotal: commande.sousTotal,
         total: commande.total,
         devise: commande.devise
