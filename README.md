@@ -77,3 +77,4 @@ documentation/
 - Vérifier les droits d'utilisation des visuels produits auprès des marques (ils proviennent des fiches distributeurs).
 - Brancher un vrai système de commande et de paiement (ce prototype n'en a pas, volontairement).
 "# site-e-commerce-noel" 
+"# site-e-commerce-noel" 
