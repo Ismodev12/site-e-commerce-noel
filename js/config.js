@@ -29,7 +29,7 @@ window.GIVRE_CONFIG = {
     delai: "3 à 5 jours ouvrés après expédition",
     // Livraison en point relais : le client choisit son point sur le site du réseau puis en saisit le nom et l'adresse.
     relais: {
-      actif: true,
+      actif: false, // point relais désactivé : remettre true pour le proposer à nouveau
       reseau: "Mondial Relay",
       prix: 3.9,
       seuilGratuit: 60,

@@ -1077,3 +1077,6 @@ fieldset.form-bloc legend h2 { margin: 0; }
   .compte__case { flex: 1; min-width: 0; padding: 12px 4px 10px; }
   .compte__unite { font-size: 0.75rem; letter-spacing: 0; }
 }
+
+/* Un bloc masqué reste masqué, même s'il a un display défini (ex. le bloc point relais). */
+.relais[hidden], .modes[hidden] { display: none; }

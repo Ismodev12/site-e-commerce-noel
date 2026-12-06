@@ -69,15 +69,7 @@
   function init() {
     $$("[data-nb-produits]").forEach((el) => (el.textContent = P.length));
 
-    // Promotion en cours : bandeau dans le hero, avec le nombre de jours restants
     const promo = DATA.promo;
-    const zonePromo = $("[data-promo]");
-    if (promo && zonePromo) {
-      const jours = Math.max(0, Math.ceil((new Date(promo.fin).getTime() - Date.now()) / 86400000));
-      zonePromo.innerHTML = "<strong>-" + Math.round(promo.taux * 100) + " %</strong> sur toute la boutique jusqu'au 24 décembre" +
-        (jours > 1 ? " · <span>plus que " + jours + " jours</span>" : jours === 1 ? " · <span>dernier jour</span>" : "");
-      zonePromo.hidden = false;
-    }
     compteARebours(promo);
 
     // Coffrets offerts : mosaïque de photos
