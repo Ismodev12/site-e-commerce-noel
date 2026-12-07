@@ -1,111 +1,74 @@
 # Sources des produits et des prix · Maison Givre
 
-**Date de vérification de tous les prix : 3 décembre 2026.**
+**Relevé des prix fournisseurs : 7 décembre 2026, sur AliExpress (fr.aliexpress.com, livraison France, prix en euros TTC).**
 
 ## Méthode
 
-- Recherche des tendances Noël 2026 : guides cadeaux 2026 (Cdiscount via Génération NT, Echotechno, Cadeau-Plaisir, Ugreen, Ouest-France « Je suis papa »), articles sur GTA VI, la PS5, la Switch 2, l'Apple Watch Series 12, le Galaxy S26 Ultra et la Collection Ultra-Premium Pokémon des 30 ans.
-- Relevé des prix : page produit Amazon.fr consultée le 3 décembre 2026 avec une adresse de livraison en France (code postal 75001), prix TTC affiché dans l'encadré d'achat. Le vendeur (Amazon ou vendeur tiers) varie selon la fiche.
-- **Prix barré (`prixReference`)** : uniquement lorsque la page source affichait elle-même un prix de référence supérieur (prix conseillé ou prix de référence du vendeur). Aucune réduction n'a été inventée.
-- **Disponibilité** : reprise de la page source. « Stock limité » quand la source indiquait « Il ne reste plus que X exemplaire(s) ». « Expédition différée » quand la source annonçait un délai de plusieurs mois. « Momentanément indisponible » : PS5 (rupture française constatée après la sortie de GTA VI) et Collection Ultra-Premium Pokémon (vendue « sur invitation »). Ces deux produits ne peuvent pas être ajoutés au panier.
-- **Stock du site** : stock de démonstration, calé sur le nombre d'exemplaires indiqué par la source quand il était affiché. Le badge « Dernières pièces » n'est utilisé que pour les stocks de 1 ou 2.
-- **Badge « Best-seller »** : jamais utilisé, faute de données de ventes vérifiables.
+- Recherches par type de produit triées par nombre de ventes, puis choix d'articles à la fois utiles, étonnants à offrir, bien notés (4,4/5 ou plus pour la plupart) et vendus en grand nombre.
+- **Prix fournisseur** (`prixFournisseur` dans `js/products.js`) : prix « à partir de » de l'annonce, c'est à dire la variante la moins chère. La variante décrite sur le site correspond à ce prix : avant de commander chez le fournisseur, vérifiez que vous choisissez bien la même.
+- **Prix de vente** : prix fournisseur × coefficient de marge (`marge.coefficient` dans `js/config.js`, 1,6 actuellement), arrondi à ,90 € au-dessus. Le prix barré affiché pendant la promotion est ce prix de vente habituel.
+- **Promotion -30 %** : appliquée par-dessus jusqu'au 24 décembre. Avec un coefficient de 1,6, le prix promo reste environ 12 % au-dessus du prix fournisseur. En dessous de 1,43, la boutique vendrait à perte.
+- **Stock** : stock affiché par la boutique, à ajuster selon vos achats auprès du fournisseur.
 
-## Cas particuliers
+## Produits
 
-| Produit | Précision |
-|---|---|
-| iPhone 17 Pro Max | Apple ne le vend plus sur apple.com/fr (remplacé par l'iPhone 18 Pro Max en septembre 2026). Proposé en 512 Go neuf, vendu par Amazon. L'iPhone 18 Pro Max a été ajouté pour refléter la gamme actuelle. |
-| PlayStation 5 | Prix officiel Sony France depuis le 2 avril 2026 (649,99 €). Rupture chez les principaux revendeurs fin novembre 2026 (Clubic, Blog Nouvelles Technologies). |
-| GTA VI | Édition standard PS5, sortie le 19 novembre 2026, 79,99 € (prix officiel PlayStation Store et Amazon). Version « code en boîte ». |
-| Collection Ultra-Premium Pokémon 30ᵉ anniversaire | Aucun prix officiel français ; 229,99 € relevé sur Amazon (fiche « Disponible sur invitation »). Précommandes observées entre 229,90 € et 259,90 € chez des boutiques spécialisées. |
-| Mario Kart World, Supersonic Nural | Achetables, avec mention « Expédition différée » reprise de la source (1 à 2 mois, 4 à 7 mois). |
-| On Cloudmonster 3 | Une seule paire disponible en 42,5 chez le vendeur au moment du relevé : la variante proposée est limitée à cette pointure. |
+| Produit | Catégorie | Prix fournisseur | Prix boutique | Prix promo | Annonce |
+|---|---|---:|---:|---:|---|
+| Projecteur planétarium astronaute | Maison & lumière | 20,79 € | 33,90 € | 23,73 € | https://fr.aliexpress.com/item/1005009890378414.html |
+| Lampe lune imprimée en 3D | Maison & lumière | 12,59 € | 20,90 € | 14,63 € | https://fr.aliexpress.com/item/1005007009621997.html |
+| Diffuseur d'huiles essentielles effet flamme | Maison & lumière | 11,99 € | 19,90 € | 13,93 € | https://fr.aliexpress.com/item/1005010141285403.html |
+| Lampe coucher de soleil connectée | Maison & lumière | 12,19 € | 19,90 € | 13,93 € | https://fr.aliexpress.com/item/1005006199460208.html |
+| Lune flottante magnétique | Maison & lumière | 66,39 € | 106,90 € | 74,83 € | https://fr.aliexpress.com/item/1005007058501045.html |
+| Barre lumineuse d'écran 30 cm | Maison & lumière | 11,59 € | 18,90 € | 13,23 € | https://fr.aliexpress.com/item/1005011743097337.html |
+| Lanterne boule à neige du Père Noël | Maison & lumière | 46,79 € | 74,90 € | 52,43 € | https://fr.aliexpress.com/item/1005013144751155.html |
+| Bougies LED sans flamme avec télécommande | Maison & lumière | 33,59 € | 53,90 € | 37,73 € | https://fr.aliexpress.com/item/1005006982211955.html |
+| Vidéoprojecteur HY300 Pro | Tech utile | 37,98 € | 60,90 € | 42,63 € | https://fr.aliexpress.com/item/1005010130929906.html |
+| Écouteurs à conduction B22s | Tech utile | 27,99 € | 44,90 € | 31,43 € | https://fr.aliexpress.com/item/1005007791350535.html |
+| Batterie magnétique sans fil 5000 mAh | Tech utile | 30,39 € | 48,90 € | 34,23 € | https://fr.aliexpress.com/item/1005008708384313.html |
+| Imprimante d'étiquettes P15 | Tech utile | 22,39 € | 35,90 € | 25,13 € | https://fr.aliexpress.com/item/1005010089176367.html |
+| Traceur compatible Apple Localiser | Tech utile | 6,59 € | 10,90 € | 7,63 € | https://fr.aliexpress.com/item/1005009738123674.html |
+| Souris verticale ergonomique sans fil | Tech utile | 24,39 € | 39,90 € | 27,93 € | https://fr.aliexpress.com/item/1005007145866213.html |
+| Mini aspirateur de bureau rechargeable | Tech utile | 14,49 € | 23,90 € | 16,73 € | https://fr.aliexpress.com/item/1005010137869722.html |
+| Mini drone pliable avec caméra | Tech utile | 16,59 € | 26,90 € | 18,83 € | https://fr.aliexpress.com/item/1005010706757538.html |
+| Masque yeux chauffant et vibrant | Bien-être | 18,89 € | 30,90 € | 21,63 € | https://fr.aliexpress.com/item/1005012646454279.html |
+| Mini pistolet de massage | Bien-être | 17,99 € | 28,90 € | 20,23 € | https://fr.aliexpress.com/item/1005007171266187.html |
+| Kit gua sha et rouleau de jade | Bien-être | 3,39 € | 5,90 € | 4,13 € | https://fr.aliexpress.com/item/1005012530410313.html |
+| Miroir de maquillage LED tactile | Bien-être | 15,99 € | 25,90 € | 18,13 € | https://fr.aliexpress.com/item/1005008406011830.html |
+| Coussin de massage des trapèzes | Bien-être | 58,69 € | 93,90 € | 65,73 € | https://fr.aliexpress.com/item/1005007856992621.html |
+| Mini brosse lissante sans fil | Bien-être | 16,79 € | 26,90 € | 18,83 € | https://fr.aliexpress.com/item/1005010400046671.html |
+| Balance à café Basic 2 | Cuisine | 19,39 € | 31,90 € | 22,33 € | https://fr.aliexpress.com/item/1005006861735608.html |
+| Mousseur à lait rechargeable 3 vitesses | Cuisine | 5,59 € | 8,90 € | 6,23 € | https://fr.aliexpress.com/item/1005010530071556.html |
+| Thermomètre de cuisson TP-03H | Cuisine | 17,99 € | 28,90 € | 20,23 € | https://fr.aliexpress.com/item/1005006860666922.html |
+| Moulin à sel ou poivre électrique | Cuisine | 13,59 € | 21,90 € | 15,33 € | https://fr.aliexpress.com/item/1005010487376364.html |
+| Mini blender portable USB | Cuisine | 20,99 € | 33,90 € | 23,73 € | https://fr.aliexpress.com/item/1005009874284192.html |
+| Bouteille isotherme avec affichage de température | Cuisine | 11,29 € | 18,90 € | 13,23 € | https://fr.aliexpress.com/item/1005007433246294.html |
+| Appareil photo enfant à impression instantanée | Enfants & loisirs | 21,99 € | 35,90 € | 25,13 € | https://fr.aliexpress.com/item/1005008077434775.html |
+| Bonsaï cerisier en briques (462 pièces) | Enfants & loisirs | 11,89 € | 19,90 € | 13,93 € | https://fr.aliexpress.com/item/1005008666317292.html |
+| Rose éternelle en briques | Enfants & loisirs | 1,89 € | 3,90 € | 2,73 € | https://fr.aliexpress.com/item/1005006996236963.html |
+| Maquette voiture en bois à assembler | Enfants & loisirs | 8,29 € | 13,90 € | 9,73 € | https://fr.aliexpress.com/item/1005006995419017.html |
+| Cube de vitesse 4x4 magnétique Meilong | Enfants & loisirs | 13,29 € | 21,90 € | 15,33 € | https://fr.aliexpress.com/item/1005004129436456.html |
+| Kit crochet capybara et tortue | Enfants & loisirs | 4,99 € | 7,90 € | 5,53 € | https://fr.aliexpress.com/item/1005009297017991.html |
+| Chauffe-mains rechargeables (lot de 2) | Voyage & hiver | 16,99 € | 27,90 € | 19,53 € | https://fr.aliexpress.com/item/1005013410873170.html |
+| Oreiller de voyage en mousse à mémoire de forme | Voyage & hiver | 13,19 € | 21,90 € | 15,33 € | https://fr.aliexpress.com/item/1005006760465481.html |
+| Trousse de rangement pour câbles | Voyage & hiver | 5,59 € | 8,90 € | 6,23 € | https://fr.aliexpress.com/item/1005007537125363.html |
+| Adaptateur de voyage universel 4 prises USB-C | Voyage & hiver | 15,89 € | 25,90 € | 18,13 € | https://fr.aliexpress.com/item/1005007878532656.html |
+| Porte-cartes anti-RFID en aluminium | Voyage & hiver | 10,69 € | 17,90 € | 12,53 € | https://fr.aliexpress.com/item/1005008419848341.html |
+| Gants tactiles en laine | Voyage & hiver | 2,79 € | 4,90 € | 3,43 € | https://fr.aliexpress.com/item/1005007171165319.html |
 
-## Catalogue (72 références)
+## Points à vérifier avant de commander chez le fournisseur
 
-| # | Produit | Marque | Catégorie | Prix | Prix de réf. | Statut | Source |
-|---:|---|---|---|---:|---:|---|---|
-| 1 | iPhone 17 Pro Max 512 Go | Apple | High-tech | 1 569,22 € | 1 729,00 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0FQG85891) |
-| 2 | iPhone 18 Pro Max 256 Go | Apple | High-tech | 1 629,00 € | · | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0HJBDGDY1) |
-| 3 | Galaxy S26 Ultra 256 Go | Samsung | High-tech | 999,00 € | 1 569,00 € | Stock limité | [Amazon.fr](https://www.amazon.fr/dp/B0G53SG3X5) |
-| 4 | Apple Watch Series 12 GPS 42 mm | Apple | High-tech | 399,00 € | 449,00 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0HJ9YFY6V) |
-| 5 | AirPods Pro 3 | Apple | High-tech | 199,00 € | 249,00 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0FQF32239) |
-| 6 | Casque WH-1000XM6 | Sony | High-tech | 349,99 € | 449,00 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0F2TT8Q7M) |
-| 7 | iPad Air 11 pouces (M4) 128 Go | Apple | High-tech | 729,00 € | 819,00 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0GQV4XW46) |
-| 8 | Kindle Colorsoft 16 Go | Amazon | High-tech | 299,99 € | · | Stock limité | [Amazon.fr](https://www.amazon.fr/dp/B0CX8MQF7R) |
-| 9 | Kobo Libra Colour | Rakuten Kobo | High-tech | 237,98 € | 269,99 € | Stock limité | [Amazon.fr](https://www.amazon.fr/dp/B0CZXX465Z) |
-| 10 | Instax mini 41 | Fujifilm | High-tech | 99,00 € | 109,99 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0DYVSGMT5) |
-| 11 | Enceinte Emberton III | Marshall | High-tech | 119,00 € | 179,00 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0DDCJMDJC) |
-| 12 | Osmo Pocket 3 | DJI | High-tech | 306,50 € | 429,00 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0CG19QXWD) |
-| 13 | Console PlayStation 5 Standard 1 To | Sony | Gaming | 649,99 € | · | Momentanément indisponible | [Prix officiel Sony France et état des stocks (Blog Nouvelles Technologies, Clubic)](https://www.blog-nouvelles-technologies.fr/395393/ps5-black-friday-2026-prix-stocks-penurie/) |
-| 14 | Grand Theft Auto VI · PS5 | Rockstar Games | Gaming | 79,99 € | · | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0GZW5D8YF) |
-| 15 | Manette DualSense Techno Red | Sony | Gaming | 64,99 € | 84,99 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0GFX9VJLQ) |
-| 16 | PlayStation Portal | Sony | Gaming | 249,00 € | · | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0DSPWD3RP) |
-| 17 | Console Nintendo Switch 2 | Nintendo | Gaming | 429,99 € | 499,99 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0HCPTNRZJ) |
-| 18 | Mario Kart World | Nintendo | Gaming | 65,99 € | 89,99 € | Expédition différée | [Amazon.fr](https://www.amazon.fr/dp/B0F3J9FTLC) |
-| 19 | Donkey Kong Bananza | Nintendo | Gaming | 74,98 € | · | Stock limité | [Amazon.fr](https://www.amazon.fr/dp/B0F3NVWM37) |
-| 20 | Légendes Pokémon : Z-A + Méga Dimension | Nintendo / The Pokémon Company | Gaming | 89,99 € | 99,99 € | Stock limité | [Amazon.fr](https://www.amazon.fr/dp/B0HLZP1P37) |
-| 21 | Casque-micro sans fil Pulse Elite | Sony | Gaming | 140,00 € | 149,99 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0DSPWT99L) |
-| 22 | Manette Pro Nintendo Switch 2 | Nintendo | Gaming | 74,99 € | 89,99 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0F3JR79YY) |
-| 23 | Airwrap Co-anda2x · coffret Prune cuivré | Dyson | Beauté | 649,00 € | · | Stock limité | [Amazon.fr](https://www.amazon.fr/dp/B0FM8PW57N) |
-| 24 | Sèche-cheveux Supersonic Nural | Dyson | Beauté | 299,00 € | 399,00 € | Expédition différée | [Amazon.fr](https://www.amazon.fr/dp/B0F7LT3PGH) |
-| 25 | Lisseur Chronos | ghd | Beauté | 258,00 € | 379,00 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0CSTC6R4G) |
-| 26 | LUNA 4 brosse nettoyante visage | FOREO | Beauté | 113,90 € | 199,00 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0BFQLHRXK) |
-| 27 | Coffret The Ritual of Sakura | Rituals | Beauté | 52,99 € | 54,99 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0GDVR3V4W) |
-| 28 | Coffret Le Male eau de toilette 125 ml + 20 ml | Jean Paul Gaultier | Beauté | 107,49 € | 115,02 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0DLBJSH1L) |
-| 29 | La Vie est Belle eau de parfum 50 ml | Lancôme | Beauté | 79,36 € | · | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0GV144V7X) |
-| 30 | Coffret Queen Bee anti-âge | APIVITA | Beauté | 63,99 € | · | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0H26J9W52) |
-| 31 | Samba OG | adidas | Mode | 88,00 € | · | En stock | [Amazon.fr](https://www.amazon.fr/dp/B07D76BNPG) |
-| 32 | Air Max LTD 3 | Nike | Mode | 108,00 € | 119,99 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B00MAMY2T6) |
-| 33 | Sac à dos Kånken | Fjällräven | Mode | 73,70 € | · | En stock | [Amazon.fr](https://www.amazon.fr/dp/B007AGQF7E) |
-| 34 | G-Shock GA-2100 | Casio | Mode | 80,61 € | 108,00 € | Stock limité | [Amazon.fr](https://www.amazon.fr/dp/B07WDD3YW9) |
-| 35 | Bracelet Moments fermoir cœur 18 cm | Pandora | Mode | 91,90 € | 99,00 € | Stock limité | [Amazon.fr](https://www.amazon.fr/dp/B0D1KY32M2) |
-| 36 | Chaussons Tasman II | UGG | Mode | 124,50 € | · | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0G3KTT68F) |
-| 37 | Lunettes connectées Ray-Ban Meta Wayfarer (Gen 2) | Ray-Ban × Meta | Mode | 314,25 € | 419,00 € | Stock limité | [Amazon.fr](https://www.amazon.fr/dp/B0FLYDJHB4) |
-| 38 | Portefeuille Hide & Seek | Bellroy | Mode | 99,00 € | · | En stock | [Amazon.fr](https://www.amazon.fr/dp/B07F1XN5X3) |
-| 39 | Robot aspirateur laveur Qrevo Edge 2 | Roborock | Maison | 479,99 € | 899,99 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0GMHC87FB) |
-| 40 | Aspirateur V15 Detect Absolute | Dyson | Maison | 631,50 € | 668,00 € | Stock limité | [Amazon.fr](https://www.amazon.fr/dp/B099NLCLZH) |
-| 41 | Lampe portable Hue Go | Philips Hue | Maison | 112,99 € | 149,99 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0B2PR4GXZ) |
-| 42 | Kit de démarrage Hue Essential (Bridge + 4 ampoules) | Philips Hue | Maison | 115,63 € | 129,99 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0FJXZJ9N7) |
-| 43 | Machine à café Magnifica Evo | De'Longhi | Maison | 399,99 € | · | En stock | [Amazon.fr](https://www.amazon.fr/dp/B09CGSCBK5) |
-| 44 | Coffret Lampe Berger Essentielle carrée | Maison Berger Paris | Maison | 41,90 € | · | En stock | [Amazon.fr](https://www.amazon.fr/dp/B07XQJZ93S) |
-| 45 | Grande jarre Signature « Cookie de Noël » | Yankee Candle | Maison | 29,00 € | 34,90 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0BB1RGB4V) |
-| 46 | Enceinte Era 100 SL | Sonos | Maison | 159,00 € | 199,00 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0GK9WHMKP) |
-| 47 | LEGO Star Wars Grogu et son landau (75403) | LEGO | Jouets | 63,99 € | 99,99 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0DHSDMSWQ) |
-| 48 | LEGO Ideas Peanuts : la niche de Snoopy (21368) | LEGO | Jouets | 55,99 € | 79,99 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0FPXDDTDB) |
-| 49 | LEGO La maison en pain d'épices festive (40809) | LEGO | Jouets | 34,99 € | 39,99 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0FTWYVHV9) |
-| 50 | LEGO Botanicals Le joli bouquet de fleurs roses (10342) | LEGO | Jouets | 41,99 € | 59,99 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0DHSDBVKV) |
-| 51 | LEGO Pokémon SMART Play : Pikachu et la cabane d'entraînement (72164) | LEGO | Jouets | 49,99 € | 69,99 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0GK86VB5T) |
-| 52 | Pokémon JCC Collection Ultra-Premium 30ᵉ Anniversaire · Soirée | The Pokémon Company | Jouets | 229,99 € | · | Momentanément indisponible | [Amazon.fr](https://www.amazon.fr/dp/B0H8SZV8L7) |
-| 53 | Peluche Bartholomew Bear (taille moyenne) | Jellycat | Jouets | 56,10 € | · | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0CM9Z77YS) |
-| 54 | Labubu The Monsters « Big Into Energy » (boîte surprise) | POP MART | Jouets | 49,99 € | · | Stock limité | [Amazon.fr](https://www.amazon.fr/dp/B08DXYQG5G) |
-| 55 | Les Aventuriers du Rail : Europe | Days of Wonder | Jouets | 35,99 € | 47,93 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B000NJL2GO) |
-| 56 | Tamagotchi Paradise · Ciel | Bandai | Jouets | 39,99 € | 59,99 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0F93NF6WF) |
-| 57 | Cloudmonster 3 | On | Sport | 199,99 € | · | Stock limité | [Amazon.fr](https://www.amazon.fr/dp/B0F7CRY5D6) |
-| 58 | Gobelet IceFlow Flip Straw 0,89 l | Stanley | Sport | 49,95 € | · | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0FBMG1QT2) |
-| 59 | Clifton 10 (largeur Wide) | HOKA | Sport | 111,99 € | · | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0F9QX62LD) |
-| 60 | Gourde FreeSip 710 ml | Owala | Sport | 34,73 € | 36,99 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0C59BYVTQ) |
-| 61 | Forerunner 570 · 42 mm | Garmin | Sport | 517,89 € | · | Stock limité | [Amazon.fr](https://www.amazon.fr/dp/B0F8QYGR9D) |
-| 62 | Pistolet de massage Theragun Mini Plus | Therabody | Sport | 269,00 € | · | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0FNX61RRD) |
-| 63 | Machine Vertuo Pop | Nespresso × De'Longhi | Cuisine | 49,99 € | · | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0B8DS337Z) |
-| 64 | Bouilloire KLF03 1,7 l | Smeg | Cuisine | 156,78 € | · | En stock | [Amazon.fr](https://www.amazon.fr/dp/B075WW8GGL) |
-| 65 | Cocotte Signature ronde 24 cm | Le Creuset | Cuisine | 210,44 € | 369,00 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B00NQYOFHG) |
-| 66 | Friteuse sans huile Double Stack XL | Ninja | Cuisine | 189,99 € | 289,99 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0DQ5KTLFX) |
-| 67 | Robot pâtissier Artisan 4,7 l | KitchenAid | Cuisine | 369,00 € | 379,97 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0BLSM4PRW) |
-| 68 | Astérix tome 41 : Astérix en Lusitanie | Éditions Albert René | Livres & lifestyle | 10,99 € | · | En stock | [Amazon.fr](https://www.amazon.fr/dp/2017253707) |
-| 69 | One Piece tome 114 | Glénat | Livres & lifestyle | 7,20 € | · | En stock | [Amazon.fr](https://www.amazon.fr/dp/234407113X) |
-| 70 | Chère Debbie · Freida McFadden | City Éditions | Livres & lifestyle | 22,00 € | · | En stock | [Amazon.fr](https://www.amazon.fr/dp/2824624574) |
-| 71 | Agenda hebdomadaire 2027, grand format | Moleskine | Livres & lifestyle | 28,00 € | · | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0G41HS989) |
-| 72 | Appareil instantané Polaroid Now Gen 3 | Polaroid | Livres & lifestyle | 82,69 € | 129,99 € | En stock | [Amazon.fr](https://www.amazon.fr/dp/B0DS4141DJ) |
+- **Balance TIMEMORE Basic 2** (19,39 €) et **rose en briques** (1,89 €) : prix bas pour ces annonces, sans doute une variante d'entrée de gamme. À contrôler sur la fiche.
+- **Délais** : les colis AliExpress mettent souvent 7 à 15 jours pour arriver en France. Le délai affiché (`livraison.delai` dans `js/config.js`) est à adapter à votre fonctionnement.
+- **Drone** : vol de loisir soumis aux règles de la DGAC (rappel dans la fiche).
+- **Traceur** : fonctionne uniquement avec l'application Localiser d'Apple (indiqué dans la fiche).
 
-## Photographies
+## Crédits des photos
 
 ### Produits (`assets/images/products/`)
 
-Visuels produits officiels hébergés sur le CDN d'images d'Amazon (`m.media-amazon.com`), récupérés depuis la fiche produit indiquée en source, convertis en WebP (1000 px max, qualité 82) et renommés `<produit>-<n>.webp`. Seuls les visuels détourés ou d'usage ont été conservés pour les galeries ; les visuels publicitaires chargés de texte ont été écartés (138 images retenues sur 199 téléchargées).
+Visuels des annonces AliExpress indiquées ci-dessus (CDN `ae-pic-a1.aliexpress-media.com`), recadrés en carré de 800 px sur fond blanc, convertis en WebP (qualité 84) et renommés `<produit>-<n>.webp`. Certains contiennent des textes marketing du fabricant, en anglais. Les visuels portant une mention de remise ou un texte étranger à la boutique ont été écartés des galeries.
 
-Ce sont des visuels fournis par les marques aux distributeurs : pour une mise en ligne commerciale réelle, vérifiez les conditions d'utilisation de chaque marque ou utilisez les espaces presse officiels.
+Ce sont les visuels des vendeurs : pour une mise en ligne commerciale, demandez l'accord du fournisseur ou photographiez vos propres exemplaires.
 
 ### Ambiance (`assets/images/banners/` et `assets/images/categories/`)
 

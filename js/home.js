@@ -68,6 +68,7 @@
 
   function init() {
     $$("[data-nb-produits]").forEach((el) => (el.textContent = P.length));
+    $$("[data-nb-univers]").forEach((el) => (el.textContent = DATA.categories.length));
 
     const promo = DATA.promo;
     compteARebours(promo);
@@ -113,13 +114,13 @@
 
     // Idées cadeaux
     const guides = [
-      { id: "elle", nom: "Pour elle", titre: "Pour <em>elle</em>", texte: "Des objets beaux et utiles : un multistyler d'exception, une liseuse couleur, un bijou qui commence une collection.", filtre: (p) => p.pour.includes("elle") },
-      { id: "lui", nom: "Pour lui", titre: "Pour <em>lui</em>", texte: "Du son, de la technologie et des classiques bien faits, du casque Sony à la G-Shock octogonale.", filtre: (p) => p.pour.includes("lui") },
-      { id: "enfants", nom: "Enfants", titre: "Pour les <em>enfants</em>", texte: "LEGO, Pokémon, peluches et jeux à partager : des cadeaux qui occupent bien au-delà du 25 décembre.", filtre: (p) => p.pour.includes("enfants") },
-      { id: "tech", nom: "Passionnés de tech", titre: "Pour les <em>technophiles</em>", texte: "Smartphones, montres, audio et maison connectée : le meilleur de 2026, prix vérifiés.", filtre: (p) => p.pour.includes("tech") },
-      { id: "gaming", nom: "Gaming", titre: "Pour les <em>joueurs</em>", texte: "GTA VI, Switch 2, manettes et casques : de quoi passer les vacances manette en main.", filtre: (p) => p.pour.includes("gaming") },
-      { id: "petits", nom: "Petits cadeaux", titre: "Moins de <em>50 €</em>", texte: "Pour les chaussettes, le Secret Santa du bureau ou l'attention qui fait plaisir.", filtre: (p) => p.prix < 50 },
-      { id: "premium", nom: "Cadeaux premium", titre: "Les cadeaux <em>d'exception</em>", texte: "Plus de 300 € : des pièces que l'on garde longtemps et qui marquent un Noël.", filtre: (p) => p.prix >= 300 }
+      { id: "elle", nom: "Pour elle", titre: "Pour <em>elle</em>", texte: "Des objets doux et utiles : une lune qui lévite, un masque chauffant pour les yeux, une lampe pour les soirées d'hiver.", filtre: (p) => p.pour.includes("elle") },
+      { id: "lui", nom: "Pour lui", titre: "Pour <em>lui</em>", texte: "Des gadgets qui servent vraiment : projecteur de poche, balance à café, écouteurs à conduction, traceur pour les clés.", filtre: (p) => p.pour.includes("lui") },
+      { id: "enfants", nom: "Enfants", titre: "Pour les <em>enfants</em>", texte: "Briques à construire, appareil photo qui imprime, planétarium au plafond : de quoi occuper bien au-delà du 25 décembre.", filtre: (p) => p.pour.includes("enfants") },
+      { id: "tech", nom: "Passionnés de tech", titre: "Pour les <em>technophiles</em>", texte: "Des objets malins à petit prix : projection, audio, impression d'étiquettes, recharge sans fil.", filtre: (p) => p.pour.includes("tech") },
+      { id: "cocooning", nom: "Cocooning", titre: "Pour les soirées <em>cocooning</em>", texte: "Lumières douces, fausse flamme, chaleur et massage : tout pour un hiver bien au chaud.", filtre: (p) => p.pour.includes("cocooning") },
+      { id: "petits", nom: "Petits cadeaux", titre: "Moins de <em>15 €</em>", texte: "Pour les chaussettes, le Secret Santa du bureau ou l'attention qui fait plaisir.", filtre: (p) => p.prix < 15 },
+      { id: "premium", nom: "Cadeaux plaisir", titre: "Les cadeaux <em>qui marquent</em>", texte: "Plus de 40 € : les pièces les plus spectaculaires de la sélection.", filtre: (p) => p.prix >= 40 }
     ];
     const onglets = $("[data-onglets]");
     onglets.innerHTML = guides

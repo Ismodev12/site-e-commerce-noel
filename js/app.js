@@ -379,11 +379,11 @@
       '<footer class="footer"><div class="conteneur">' +
       '<div class="footer__grille">' +
       '<div class="footer__marque"><a class="logo" href="index.html" aria-label="' + esc(CFG.boutique.nom) + ', accueil">' + logo(true) + "</a>" +
-      "<p>Une sélection resserrée de " + DATA.produits.length + " cadeaux pour Noël 2026, choisis parmi les références les plus recherchées en France et en Europe.</p>" +
+      "<p>Une sélection resserrée de " + DATA.produits.length + " cadeaux utiles et malins pour Noël 2026, à petits prix.</p>" +
       (res ? '<div class="reseaux">' + res + "</div>" : "") + "</div>" +
       '<div><h3>Navigation</h3><ul><li><a href="index.html">Accueil</a></li><li><a href="boutique.html">Boutique</a></li><li><a href="index.html#idees-cadeaux">Idées cadeaux</a></li><li><a href="boutique.html?selection=coups-de-coeur">Coups de cœur</a></li><li><a href="panier.html">Panier</a></li><li><a href="commandes.html">Mes commandes</a></li></ul></div>' +
       "<div><h3>Catégories</h3><ul>" + cats + "</ul></div>" +
-      '<div><h3>Informations</h3><ul><li><a href="boutique.html?filtre=petits-prix">Petits prix</a></li><li><a href="boutique.html?pour=premium">Cadeaux premium</a></li><li><a href="index.html#livraison">Livraison</a></li><li><a href="commandes.html">Suivi de commande</a></li></ul></div>' +
+      '<div><h3>Informations</h3><ul><li><a href="boutique.html?filtre=petits-prix">Petits prix</a></li><li><a href="boutique.html?pour=premium">Cadeaux plaisir</a></li><li><a href="index.html#livraison">Livraison</a></li><li><a href="commandes.html">Suivi de commande</a></li></ul></div>' +
       '<div class="footer__contact">' + (contact ? "<h3>Contact</h3>" + contact : "") +
       "<h3" + (contact ? ' style="margin-top:22px"' : "") + ">Paiements acceptés</h3>" + logosPaiement() + "</div>" +
       "</div>" +
@@ -698,14 +698,14 @@
     const zone = $("[data-recherche-resultats]");
     if (!zone) return;
     if (!q.trim()) {
-      const sugg = ["iPhone", "Switch 2", "GTA VI", "LEGO", "Dyson", "Parfum", "Casque", "Pokémon"];
+      const sugg = ["Lampe", "Projecteur", "Massage", "Café", "Briques", "Chauffe-mains", "Écouteurs", "Voyage"];
       zone.innerHTML = '<div class="recherche__suggestions"><span class="sr-only">Suggestions</span>' +
         sugg.map((s) => '<a class="puce" href="boutique.html?q=' + encodeURIComponent(s) + '">' + esc(s) + "</a>").join("") + "</div>";
       return;
     }
     const res = chercher(q, 6);
     if (!res.length) {
-      zone.innerHTML = '<p class="recherche__vide">Aucun produit ne correspond à « ' + esc(q) + " ». Essayez une marque ou une catégorie.</p>";
+      zone.innerHTML = '<p class="recherche__vide">Aucun produit ne correspond à « ' + esc(q) + " ». Essayez un type d'objet ou une catégorie.</p>";
       return;
     }
     zone.innerHTML = '<div class="recherche__resultats">' +

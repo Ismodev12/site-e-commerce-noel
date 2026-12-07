@@ -24,8 +24,8 @@ window.GIVRE_CONFIG = {
   // Frais de livraison (en euros). Utilisés dans le panier, la commande et la barre d'annonce.
   // `standard`, `seuilGratuit` et `delai` concernent la livraison à domicile (mode par défaut).
   livraison: {
-    standard: 5.9,
-    seuilGratuit: 100, // livraison offerte à partir de ce sous-total. Mettre null pour désactiver.
+    standard: 3.9,
+    seuilGratuit: 49, // livraison offerte à partir de ce sous-total. Mettre null pour désactiver.
     delai: "3 à 5 jours ouvrés après expédition",
     // Livraison en point relais : le client choisit son point sur le site du réseau puis en saisit le nom et l'adresse.
     relais: {
@@ -74,7 +74,15 @@ window.GIVRE_CONFIG = {
     { id: "rondes-neige", nom: "Boîtes rondes neige", texte: "Boîtes rondes blanches et rubans chocolat, ambiance chalet.", image: "assets/images/coffrets/rondes-neige.webp" }
   ],
 
-  dateVerificationPrix: "2026-12-03",
+  /* Marge appliquée au prix fournisseur (AliExpress) de chaque produit.
+     Prix de vente = prix fournisseur × coefficient, arrondi à ,90 €.
+     Attention : la promo ci-dessus retire 30 %. En dessous de 1,43 la boutique vend à perte
+     pendant la promo. Avec 1,6 il reste environ 12 % de marge sur le prix promo. */
+  marge: {
+    coefficient: 1.6
+  },
+
+  dateVerificationPrix: "2026-12-07",
   devise: "EUR",
   locale: "fr-FR"
 };

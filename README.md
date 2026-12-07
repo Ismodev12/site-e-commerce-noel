@@ -1,6 +1,6 @@
 # Maison Givre · Boutique de Noël 2026
 
-Boutique e-commerce de démonstration, 100 % statique (HTML5, CSS3, JavaScript natif) : 72 produits réels de la saison de Noël 2026, prix datés et sourcés, panier complet, parcours de commande et historique local.
+Boutique e-commerce 100 % statique (HTML5, CSS3, JavaScript natif) : 40 cadeaux utiles et malins sélectionnés sur AliExpress, vendus au prix fournisseur avec une petite marge, promotion -30 % jusqu'au 24 décembre, panier complet, parcours de commande et historique local.
 
 ## Ouvrir le site
 
@@ -19,8 +19,8 @@ puis ouvrez http://localhost:5500 dans le navigateur.
 ## Tester le parcours d'achat
 
 1. Accueil : parcourez les catégories, les idées cadeaux (onglets) et les coups de cœur.
-2. Boutique : recherchez « lego », filtrez par catégorie ou budget, triez par prix.
-3. Ajoutez des produits (le compteur du panier s'anime, une notification apparaît). Pour les chaussures, choisissez une pointure.
+2. Boutique : recherchez « lampe », filtrez par catégorie ou budget, triez par prix.
+3. Ajoutez des produits (le compteur du panier s'anime, une notification apparaît).
 4. Ouvrez le panier (icône sac) : modifiez les quantités, retirez un article. Rechargez la page : le panier est conservé.
 5. « Passer la commande » : essayez de valider à vide pour voir la validation, puis remplissez le formulaire. Pour la carte, utilisez un numéro de test public : `4242 4242 4242 4242` (Visa) ou `5555 5555 5555 4444` (Mastercard), une date future (ex. `12/29`) et n'importe quel cryptogramme à 3 chiffres.
 6. Après le « paiement » (1,4 s simulées) : page de confirmation avec numéro de commande et carte utilisée (marque + 4 derniers chiffres), panier vidé.
@@ -48,8 +48,8 @@ Sur la confirmation et dans l'historique, un bouton « Envoyer via WhatsApp » o
 
 | Fichier | À modifier |
 |---|---|
-| `js/config.js` | Nom, coordonnées et réseaux sociaux (vides par défaut : rien ne s'affiche tant qu'ils ne sont pas remplis), frais et seuils de livraison à domicile et en point relais (`livraison.relais` : réseau, prix, seuil, lien de recherche), logos de paiement affichés, pays, WhatsApp, date de vérification des prix |
-| `js/products.js` | Produits : prix, prix de référence, statut (`disponible`, `limite`, `differe`, `indisponible`), stock, badges, descriptions |
+| `js/config.js` | Nom, coordonnées et réseaux sociaux (vides par défaut : rien ne s'affiche tant qu'ils ne sont pas remplis), frais et seuils de livraison à domicile et en point relais (`livraison.relais` : réseau, prix, seuil, lien de recherche), logos de paiement affichés, pays, WhatsApp, promotion, **coefficient de marge** (`marge.coefficient` : prix de vente = prix fournisseur × coefficient, 1,6 par défaut ; ne pas descendre sous 1,43 tant que la promo -30 % est active), date de vérification des prix |
+| `js/products.js` | Produits : prix fournisseur (`prixFournisseur`), statut (`disponible`, `limite`, `differe`, `indisponible`), stock, badges, descriptions |
 | `css/style.css` | Couleurs et typographies (variables en tête de fichier) |
 
 ## Structure
@@ -59,13 +59,13 @@ index.html  boutique.html  produit.html  panier.html  checkout.html  confirmatio
 css/        style.css, responsive.css
 js/         config.js, products.js, cart.js, app.js, home.js, shop.js, product.js, checkout.js, orders.js
 assets/images/
-  products/     138 visuels produits (WebP)
-  categories/   9 photos d'univers
+  products/     112 visuels produits (WebP)
+  categories/   photos d'univers
   banners/      hero et bannières
   branding/     logo.svg, favicon.svg
 documentation/
   references-design.md   recherche visuelle, références, direction artistique, palette
-  sources-produits.md    source et date de chaque prix, méthode, crédits photos
+  sources-produits.md    annonce AliExpress, prix fournisseur et prix de vente de chaque produit, crédits photos
   notes-projet.md        architecture, tests réalisés, limites
   captures/              captures de la recherche visuelle
 ```
@@ -73,8 +73,9 @@ documentation/
 ## Avant une mise en ligne réelle
 
 - Renseigner l'e-mail, le téléphone, l'adresse et les réseaux sociaux dans `js/config.js`.
-- Actualiser les prix et les stocks.
-- Vérifier les droits d'utilisation des visuels produits auprès des marques (ils proviennent des fiches distributeurs).
+- Vérifier le prix de chaque variante chez le fournisseur avant de commander, puis actualiser les prix et les stocks.
+- Adapter le délai de livraison affiché aux délais réels du fournisseur (souvent 7 à 15 jours depuis la Chine).
+- Demander au fournisseur l'accord pour utiliser ses photos, ou photographier vos propres exemplaires.
 - Brancher un vrai système de commande et de paiement (ce prototype n'en a pas, volontairement).
 "# site-e-commerce-noel" 
 "# site-e-commerce-noel" 

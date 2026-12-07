@@ -9,13 +9,13 @@
 
   const GUIDES = {
     elle: "Pour elle", lui: "Pour lui", enfants: "Pour les enfants", tech: "Passionnés de tech",
-    gaming: "Gaming", petits: "Petits cadeaux", premium: "Cadeaux premium"
+    cocooning: "Cocooning", petits: "Petits cadeaux", premium: "Cadeaux plaisir"
   };
   const RACCOURCIS = [
-    { label: "Moins de 50 €", min: "", max: 50 },
-    { label: "50 à 150 €", min: 50, max: 150 },
-    { label: "150 à 400 €", min: 150, max: 400 },
-    { label: "Plus de 400 €", min: 400, max: "" }
+    { label: "Moins de 10 €", min: "", max: 10 },
+    { label: "10 à 20 €", min: 10, max: 20 },
+    { label: "20 à 40 €", min: 20, max: 40 },
+    { label: "Plus de 40 €", min: 40, max: "" }
   ];
 
   let etat = lireUrl();
@@ -24,7 +24,7 @@
     const u = new URLSearchParams(location.search);
     const cats = (u.get("cat") || "").split(",").filter((c) => DATA.categories.some((x) => x.id === c));
     let min = u.get("min") || "", max = u.get("max") || "";
-    if (u.get("filtre") === "petits-prix") max = "50";
+    if (u.get("filtre") === "petits-prix") max = "15";
     return {
       q: u.get("q") || "",
       cats,
@@ -68,8 +68,8 @@
       if (etat.tendance && p.badge !== "Tendance 2026") return false;
       if (etat.promo && !(p.prixReference && p.prixReference > p.prix)) return false;
       if (etat.pour) {
-        if (etat.pour === "petits" && p.prix >= 50) return false;
-        if (etat.pour === "premium" && p.prix < 300) return false;
+        if (etat.pour === "petits" && p.prix >= 15) return false;
+        if (etat.pour === "premium" && p.prix < 40) return false;
         if (!["petits", "premium"].includes(etat.pour) && !p.pour.includes(etat.pour)) return false;
       }
       return true;
