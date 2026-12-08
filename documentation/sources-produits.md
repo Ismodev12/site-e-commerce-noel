@@ -66,7 +66,7 @@
 
 ### Produits (`assets/images/products/`)
 
-Visuels des annonces AliExpress indiquées ci-dessus (CDN `ae-pic-a1.aliexpress-media.com`), recadrés en carré de 800 px sur fond blanc, convertis en WebP (qualité 84) et renommés `<produit>-<n>.webp`. Certains contiennent des textes marketing du fabricant, en anglais. Les visuels portant une mention de remise ou un texte étranger à la boutique ont été écartés des galeries.
+Visuels des annonces AliExpress indiquées ci-dessus (CDN `ae-pic-a1.aliexpress-media.com`), détourés avec rembg (modèle isnet-general-use) : seul le produit est conservé, les textes et pictogrammes des infographies sont retirés, puis le produit est centré sur un carré blanc de 1000 px et converti en WebP (qualité 84). Les détourages ratés ont été écartés : 82 photos retenues pour les 40 produits.
 
 Ce sont les visuels des vendeurs : pour une mise en ligne commerciale, demandez l'accord du fournisseur ou photographiez vos propres exemplaires.
 

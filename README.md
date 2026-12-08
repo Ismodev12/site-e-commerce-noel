@@ -59,7 +59,7 @@ index.html  boutique.html  produit.html  panier.html  checkout.html  confirmatio
 css/        style.css, responsive.css
 js/         config.js, products.js, cart.js, app.js, home.js, shop.js, product.js, checkout.js, orders.js
 assets/images/
-  products/     112 visuels produits (WebP)
+  products/     82 visuels produits détourés (WebP)
   categories/   photos d'univers
   banners/      hero et bannières
   branding/     logo.svg, favicon.svg
