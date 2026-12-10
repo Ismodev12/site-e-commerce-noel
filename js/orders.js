@@ -126,8 +126,8 @@
       '<span class="merci__icone" aria-hidden="true">' + G.icone("cadeau") + "</span>" +
       "<div><h2>Merci pour votre commande !</h2>" +
       "<p>Votre paiement de <strong>" + G.euro(c.total) + "</strong>" + carte + " est <strong>en cours de traitement</strong>. " +
-      "Merci de patienter : pour le finaliser, confirmez l'opération depuis l'e-mail de votre banque, envoyé à <strong>" + G.esc(c.client.email) + "</strong>.</p>" +
-      "<p>Dès la confirmation reçue, votre commande sera préparée et expédiée. " +
+      "Veuillez patienter et valider l'opération dans l'application de votre banque.</p>" +
+      "<p>Dès la validation reçue, votre commande sera préparée et expédiée. " +
       "Toute l'équipe de " + G.esc(CFG.boutique.nom) + " vous souhaite de très belles fêtes de fin d'année.</p></div></div>";
   }
 
@@ -142,11 +142,10 @@
     const dateTxt = new Date(c.date).toLocaleString(CFG.locale, { dateStyle: "long", timeStyle: "short" });
     zone.innerHTML =
       '<div class="confirmation__tete"><div class="sceau">' + G.icone("check") + "</div>" +
-      '<span class="surtitre">Commande enregistrée</span>' +
-      '<h1 class="titre-section">Merci ' + G.esc(c.client.prenom) + ", <em>c'est noté.</em></h1>" +
-      '<p class="numero-commande">N° ' + G.esc(c.numero) + "</p>" +
-      '<p class="chapo" style="margin:0 auto">Commande passée le ' + dateTxt + ". Un récapitulatif est disponible dans « Mes commandes ».</p></div>" +
+      '<h1 class="surtitre">Commande enregistrée</h1></div>' +
       messageMerci(c, G) +
+      '<div class="confirmation__tete"><p class="numero-commande">N° ' + G.esc(c.numero) + "</p>" +
+      '<p class="chapo" style="margin:0 auto">Commande passée le ' + dateTxt + ". Un récapitulatif est disponible dans « Mes commandes ».</p></div>" +
       blocWhatsapp(c, G) +
       '<div class="carte-info"><h2>Récapitulatif</h2>' + tableau(c, G) + "</div>" +
       '<div class="grille-2"><div class="carte-info"><h2>Livraison</h2>' + adresse(c, G) + "</div>" +
