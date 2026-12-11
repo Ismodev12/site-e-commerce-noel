@@ -1,5 +1,5 @@
 /* =========================================================
-   Maison Givre · Catalogue centralisé (174 références, dont 5 packs)
+   Maison Givre · Catalogue centralisé (194 références, dont 5 packs)
    Produits sélectionnés sur AliExpress les 7 et 9 décembre 2026, parmi les plus vendus
    et les mieux notés de chaque recherche.
    `prixFournisseur` : prix relevé chez le fournisseur (variante décrite, en euros TTC).
@@ -873,7 +873,69 @@
       ["Acier inoxydable", "Argenté, doré ou noir", "Fermoir sécurisé"]),
     C("1005007170150369", "chaine-acier-homme", "Chaîne en acier inoxydable", S, 1.72, 3, ["lui", "petits"],
       "Une chaîne fine en acier inoxydable, argentée, dorée ou noire, à porter seule ou avec un pendentif.",
-      ["Acier inoxydable", "Plusieurs longueurs et coloris", "Résiste à l'eau"])
+      ["Acier inoxydable", "Plusieurs longueurs et coloris", "Résiste à l'eau"]),
+
+    /* Ajout du 11 décembre 2026 (20 articles). Parfums Lattafa et Caravan : vendeurs européens sur AliExpress. */
+    C("1005007974722627", "parfum-khamrah", "Eau de parfum Khamrah 100 ml", "Lattafa", 38.95, 2, ["elle", "lui", "premium"],
+      "Le parfum oriental star de Lattafa : cannelle, dattes, praliné et vanille, chaud et enveloppant. Un flacon ambré de 100 ml dans son coffret, pour elle comme pour lui.",
+      ["Eau de parfum 100 ml", "Notes de cannelle, datte, praliné et vanille", "Mixte", "Coffret d'origine"], { badge: "Coup de cœur", selection: true }),
+    C("1005007543788090", "parfum-hayaati-gold", "Eau de parfum Hayaati Gold Elixir 100 ml", "Lattafa", 19.99, 2, ["elle", "lui"],
+      "Un parfum doré, fruité et boisé, dans un flacon blanc et or de 100 ml. Une belle signature à petit prix.",
+      ["Eau de parfum 100 ml", "Notes fruitées et boisées", "Mixte", "Coffret d'origine"]),
+    C("1005010543919608", "parfum-ameerat-al-arab", "Eau de parfum Ameerat Al Arab 100 ml", "Asdaaf", 24.9, 3, ["elle"],
+      "Un parfum féminin floral et gourmand, dans un flacon carré au bouchon doré. Plusieurs versions selon le stock : rose, rouge ou bleu.",
+      ["Eau de parfum 100 ml", "Notes florales et gourmandes", "Coffret d'origine"]),
+    C("1005008455922895", "parfum-caravan-homme", "Parfum homme Caravan n° 66 150 ml et 10 échantillons", "Caravan", 14.95, 2, ["lui"],
+      "Un grand flacon de 150 ml au parfum boisé (pamplemousse, jasmin, bois de gaïac) et dix fioles d'autres fragrances Caravan pour varier les plaisirs.",
+      ["Eau de parfum 150 ml", "10 fioles d'autres fragrances", "Notes boisées et agrumes"]),
+    C("1005008456020516", "parfum-caravan-femme", "Parfum femme Caravan n° 45 150 ml et 10 échantillons", "Caravan", 29.95, 2, ["elle"],
+      "Un flacon de 150 ml au parfum oriental (mandarine, gingembre, ambre) accompagné de dix fioles d'autres fragrances Caravan : de quoi trouver son parfum préféré.",
+      ["Eau de parfum 150 ml", "10 fioles d'autres fragrances", "Notes orientales"]),
+    C("1005010155320388", "parfums-solides-4", "Coffret de 4 parfums solides", S, 3.89, 3, ["elle", "petits"],
+      "Quatre parfums solides en baume, floraux et fruités, dans de jolis boîtiers orange à glisser dans un sac. Pratiques en voyage, sans risque de fuite.",
+      ["4 baumes parfumés", "Notes florales et fruitées", "Format de poche"]),
+    C("1005007399395983", "coffret-tomi-bleu", "Coffret TOMI montre acier cadran bleu et accessoires", "TOMI", 23.03, 4, ["lui", "premium"],
+      "Une montre en acier au cadran bleu, livrée dans un écrin TOMI avec ses accessoires. Le cadeau chic pour un homme qui aime les belles montres.",
+      ["Montre à quartz, boîtier et bracelet acier", "Cadran bleu avec dateur", "Écrin cadeau TOMI et accessoires"]),
+    C("1005006727703382", "montre-gousset", "Montre de gousset dorée à chaîne", S, 3.23, 4, ["lui", "petits"],
+      "Une montre de poche dorée au couvercle ciselé, avec sa chaîne. Un cadeau original au charme rétro.",
+      ["Mouvement à quartz", "Couvercle ciselé", "Chaîne fournie"]),
+    C("1005011743211112", "porte-cartes-rfid-luxe", "Porte-cartes anti-RFID avec mousqueton", S, 5.39, 3, ["lui", "petits"],
+      "Un porte-cartes fin et zippé, qui bloque la lecture sans contact des cartes bancaires, avec un mousqueton pour l'accrocher à ses clés.",
+      ["Protection anti-RFID", "Fermeture zippée", "Mousqueton"]),
+    C("1005007168852238", "bracelets-pierre-volcanique", "Lot de 4 bracelets en pierre de lave", S, 2.38, 3, ["lui", "petits"],
+      "Quatre bracelets élastiques en perles de pierre de lave et d'onyx, à superposer pour un style sobre et masculin.",
+      ["4 bracelets", "Pierre de lave et perles noires", "Élastiques"]),
+    C("1005009717691395", "duo-montres-homme", "Lot de 2 montres homme acier", S, 7.44, 3, ["lui"],
+      "Deux montres à bracelet acier, une argentée et une noire, au cadran chiffres romains. De quoi changer selon la tenue. Livrées sans boîte.",
+      ["2 montres à quartz", "Bracelets en acier", "Compteurs décoratifs", "Livré sans boîte d'origine"]),
+    C("1005006967283818", "boite-bijoux-double", "Boîte à bijoux à deux étages", S, 11.89, 4, ["elle"],
+      "Une boîte à bijoux en simili cuir, à deux étages, avec des compartiments pour bagues, boucles d'oreilles et colliers. Le cadeau qui accompagne parfaitement un bijou.",
+      ["2 étages de rangement", "Simili cuir et velours", "Plusieurs coloris"]),
+    C("1005007792754109", "boite-bijoux-woodten", "Écrin à bijoux en velours", "WoodTen", 4.69, 3, ["elle", "petits"],
+      "Un écrin en velours crème pour présenter une bague, un collier ou des boucles d'oreilles, comme en bijouterie.",
+      ["Velours doux", "Format bague, collier ou boucles d'oreilles", "Fermeture aimantée"]),
+    C("1005007097065447", "boite-bijoux-voyage", "Boîte à bijoux de voyage", S, 6.89, 3, ["elle", "petits"],
+      "Une petite boîte à bijoux zippée, à emporter partout : ses compartiments gardent bagues, boucles et colliers bien rangés.",
+      ["Format voyage", "Simili cuir et intérieur velours", "Plusieurs coloris"]),
+    C("1005007505020101", "coffret-montre-coeur", "Parure 6 pièces : montre fleur et bracelets", S, 4.83, 3, ["elle", "enfants", "petits"],
+      "Une montre au cadran étoilé et cinq bracelets assortis (cœur, feuille, infini). Livrée sans boîte : choisissez le coffret offert à la commande.",
+      ["Montre à quartz", "5 bracelets assortis", "Plusieurs coloris", "Livré sans boîte d'origine"]),
+    C("1005007822533405", "collier-coeur-gemmes", "Collier cœur et pierre scintillante", S, 4.24, 4, ["elle", "petits"],
+      "Un cœur ajouré, serti de petits strass, avec une pierre centrale qui bouge et scintille à chaque mouvement.",
+      ["Pendentif cœur serti", "Pierre centrale mobile", "Doré ou argenté"]),
+    C("1005006574647654", "parure-pampilles", "Parure de soirée strass : collier, bracelet et boucles d'oreilles", S, 6.5, 3, ["elle"],
+      "Une parure de soirée tout en strass : collier en V, bracelet et boucles d'oreilles à pampilles. Pour briller au réveillon.",
+      ["Collier, bracelet et boucles d'oreilles", "Strass argentés", "Idéal pour les fêtes"]),
+    C("1005007468466772", "collier-papillon", "Collier papillon à pampille de zircons", S, 2.51, 2, ["elle", "petits"],
+      "Un petit papillon doré serti de zircons, prolongé d'une pampille. Délicat et lumineux.",
+      ["Pendentif papillon serti", "Chaîne dorée", "Fermoir mousqueton"]),
+    C("1005006728800392", "collier-etoile", "Collier planète et lune", S, 3.43, 3, ["elle", "enfants", "petits"],
+      "Une planète bleue émaillée entourée d'un croissant de lune et d'étoiles serties. Pour les rêveuses et les passionnées d'astronomie.",
+      ["Pendentif planète émaillée", "Acier titane doré", "Chaîne réglable"]),
+    C("1005008332840728", "parure-perles", "Parure perles : collier et boucles d'oreilles", S, 2.66, 4, ["elle", "petits"],
+      "Une perle nacrée sur une chaîne fine, et ses boucles d'oreilles assorties. Le classique élégant qui va avec tout.",
+      ["Collier et boucles d'oreilles", "Perles d'imitation", "Doré ou argenté"])
   ];
   P.unshift(...COFFRETS);
 
