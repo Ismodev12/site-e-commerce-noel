@@ -1,5 +1,5 @@
 /* =========================================================
-   Maison Givre · Catalogue centralisé (160 références)
+   Maison Givre · Catalogue centralisé (174 références, dont 5 packs)
    Produits sélectionnés sur AliExpress les 7 et 9 décembre 2026, parmi les plus vendus
    et les mieux notés de chaque recherche.
    `prixFournisseur` : prix relevé chez le fournisseur (variante décrite, en euros TTC).
@@ -16,6 +16,7 @@
   const SELECTION = "Sélection Givre"; // produits sans marque mise en avant
 
   const CATEGORIES = [
+    { id: "coffrets", nom: "Coffrets & bijoux", accroche: "Coffrets, parfums, bijoux et packs", image: "assets/images/categories/coffrets.webp" },
     { id: "maison", nom: "Maison & lumière", accroche: "Veilleuses, lampes, ambiance", image: "assets/images/categories/maison.webp" },
     { id: "tech", nom: "Tech utile", accroche: "Audio, projection, gadgets malins", image: "assets/images/categories/high-tech.webp" },
     { id: "bien-etre", nom: "Bien-être", accroche: "Massage, soin, beauté", image: "assets/images/categories/beaute.webp" },
@@ -808,6 +809,74 @@
   for (let i = P.length - 1; i >= 0; i--) if (!P[i].images && !PHOTOS[P[i].id]) P.splice(i, 1);
   P.forEach((p) => { if (!p.images) p.images = IMG(p.id, PHOTOS[p.id]); });
 
+  /* ---------------- COFFRETS & BIJOUX (AliExpress, 11 décembre 2026) ----------------
+     Photos mises en scène du vendeur, gardées telles quelles : fichiers <clé>-scene-<n>.webp
+     (le CSS les affiche en plein cadre au lieu du détourage sur fond lin). */
+  const SC = (cle, n) => Array.from({ length: n }, (_, i) => `assets/images/products/${cle}-scene-${i + 1}.webp`);
+  const C = (id, cle, nom, marque, prixFournisseur, n, pour, description, caracteristiques, plus) =>
+    A(id, cle, nom, marque, "coffrets", prixFournisseur, pour, description, caracteristiques, Object.assign({ images: SC(cle, n) }, plus || {}));
+  const COFFRETS = [
+    C("1005008684070048", "coffret-homme-5pieces", "Coffret homme 5 pièces : montre, portefeuille, ceinture, lunettes et porte-clés", S, 11.19, 4, ["lui"],
+      "Le coffret cadeau complet pour un homme : une montre à quartz, un portefeuille, une ceinture, des lunettes de soleil et un porte-clés, rangés dans une boîte noire à motifs prête à offrir.",
+      ["5 pièces dans une boîte cadeau", "Montre à quartz bracelet cuir synthétique", "Portefeuille et ceinture assortis", "Lunettes de soleil et porte-clés", "Coloris brun ou noir selon le stock"],
+      { badge: "Idée cadeau", selection: true }),
+    C("1005007550052721", "coffret-tomi-3pieces", "Coffret TOMI montre, portefeuille et stylo", "TOMI", 18.43, 4, ["lui", "premium"],
+      "Une montre au cadran bicolore, un portefeuille en cuir synthétique et un stylo, présentés dans un écrin noir TOMI. Le cadeau élégant pour un homme qui travaille au bureau.",
+      ["Montre à quartz, cadran bicolore", "Portefeuille en cuir synthétique", "Stylo assorti", "Écrin cadeau TOMI"], { selection: true }),
+    C("1005008248129386", "coffret-tomi-montre", "Montre TOMI à engrenages apparents, en écrin", "TOMI", 17.9, 4, ["lui"],
+      "Une montre au cadran travaillé, avec des engrenages décoratifs et un bracelet en cuir, livrée dans son écrin TOMI.",
+      ["Cadran à engrenages décoratifs", "Mouvement à quartz", "Bracelet en cuir synthétique", "Écrin cadeau inclus"]),
+    C("1005008660390175", "coffret-tomi-minimal", "Montre TOMI Face Gear, en écrin", "TOMI", 16.43, 4, ["lui"],
+      "Une montre au design moderne, cadran sombre et bracelet beige, présentée dans un écrin TOMI : simple, sobre et facile à offrir.",
+      ["Cadran asymétrique", "Mouvement à quartz", "Bracelet en tissu et cuir synthétique", "Écrin cadeau inclus"]),
+    C("1005011734987133", "duo-ceinture-portefeuille", "Coffret ceinture automatique et portefeuille", S, 6.09, 4, ["lui", "petits"],
+      "Une ceinture à boucle automatique, sans trous, et un portefeuille assorti, réunis dans un coffret noir. Un cadeau utile qui fait de l'effet.",
+      ["Ceinture à boucle automatique, taille réglable", "Portefeuille avec porte-cartes", "Coffret cadeau noir"]),
+    C("1005013233392409", "coffret-montre-4pieces", "Ensemble homme : montre, collier, bracelet et bague", S, 5.32, 3, ["lui", "petits"],
+      "Une montre noire au bracelet milanais, avec un collier pendentif, un bracelet maille et une bague assortis. Livré sans boîte : il se glisse parfaitement dans le coffret offert de la boutique.",
+      ["Montre à quartz, bracelet maille milanaise", "Collier, bracelet et bague assortis", "Livré sans boîte d'origine"]),
+    C("1005011942976222", "coffret-femme-6pieces", "Parure femme 6 pièces : montre et bijoux", S, 4.25, 4, ["elle", "petits"],
+      "Une montre dorée ou argentée accompagnée d'un collier, d'un bracelet, d'une bague et de boucles d'oreilles assortis. Livrée sans boîte : choisissez le coffret offert au moment de commander.",
+      ["Montre à quartz", "Collier, bracelet, bague et boucles d'oreilles", "Doré ou argenté selon le stock", "Livré sans boîte d'origine"], { selection: true }),
+    C("1005006904656240", "parure-montre-doree", "Montre strass et parure cœur dorée", S, 4.19, 4, ["elle", "petits"],
+      "Une montre dorée sertie de strass, avec un collier cœur, un jonc, une bague et des boucles d'oreilles assortis. Le cadeau qui brille sous le sapin.",
+      ["Montre à quartz sertie de strass", "Collier, jonc, bague et boucles d'oreilles cœur", "Finition dorée"]),
+    C("1005006995789811", "coffret-montres-cuir", "Parure montre et bijoux papillon", S, 3.99, 3, ["elle", "enfants", "petits"],
+      "Une montre au bracelet en cuir rose, blanc ou noir, accompagnée d'un collier, d'un bracelet et de boucles d'oreilles assortis. Livrée sans boîte d'origine.",
+      ["Montre à quartz, bracelet cuir synthétique", "Collier, bracelet et boucles d'oreilles", "Coloris selon le stock", "Livré sans boîte d'origine"]),
+    C("1005012372250463", "parfum-ambre-vanille", "Eau de parfum Charming vanille 50 ml", "Roxelis", 8.44, 2, ["elle"],
+      "Un parfum doux et gourmand aux notes de vanille et d'ambre, dans un flacon de 50 ml à l'étiquette rétro. Il tient toute la journée sans être entêtant.",
+      ["Flacon vaporisateur 50 ml", "Notes de vanille et d'ambre", "Longue tenue"]),
+    C("1005009602508025", "parfum-whisky-homme", "Parfum homme Rich and Whisky 50 ml", "Roxelis", 10.02, 3, ["lui"],
+      "Un parfum masculin boisé, aux accents de whisky, de vanille et de bois de santal, dans un flacon carré de 50 ml au bouchon doré.",
+      ["Flacon vaporisateur 50 ml", "Notes boisées, whisky et santal", "Longue tenue"]),
+    C("1005013592146000", "parfum-homme-frais", "Eau de Cologne Amber Noir 15 ml", "Bosnow", 3.79, 3, ["lui", "petits"],
+      "Un flacon slim de 15 ml, noir et or, à glisser dans une poche : notes d'ambre, de poivre noir et de bois de santal.",
+      ["Flacon vaporisateur 15 ml", "Notes d'ambre, poivre noir et santal", "Format de poche"]),
+    C("1005007791400018", "parure-goutte-cristal", "Parure collier et boucles d'oreilles gouttes de cristal", S, 2.8, 4, ["elle", "petits"],
+      "Un collier et des boucles d'oreilles en strass, avec une grande goutte de cristal bleue, verte, rouge, noire ou transparente. Pour les fêtes et les grandes occasions.",
+      ["Collier et paire de boucles d'oreilles", "Strass et goutte en cristal", "Plusieurs coloris au choix selon le stock"], { badge: "Coup de cœur" }),
+    C("1005012977925776", "collier-coeur-cristal", "Collier cœur en cristal irisé", S, 2.36, 4, ["elle", "petits"],
+      "Un pendentif cœur en cristal aux reflets irisés, monté sur une fine chaîne dorée. Un petit bijou qui fait toujours plaisir.",
+      ["Pendentif cœur en cristal", "Chaîne dorée", "Fermoir mousqueton"]),
+    C("1005007039316762", "collier-opale", "Collier pierre ovale effet opale", S, 2.65, 4, ["elle", "petits"],
+      "Une pierre ovale aux reflets laiteux, sertie de doré, sur une chaîne fine. Un bijou discret à porter tous les jours.",
+      ["Pendentif ovale effet opale", "Chaîne fine dorée", "Plusieurs teintes de pierre"]),
+    C("1005007170563912", "bracelets-cuir-homme", "Lot de 4 bracelets en cuir tressé", S, 2.4, 4, ["lui", "petits"],
+      "Quatre bracelets à superposer, en cuir tressé, perles de bois et breloque en métal. Le style bohème, ajustable à tous les poignets.",
+      ["4 bracelets à porter ensemble", "Cuir synthétique tressé et perles", "Taille ajustable"]),
+    C("1005006174887371", "bracelet-oeil-tigre", "Bracelet en perles d'œil de tigre", S, 3.54, 4, ["lui", "elle", "petits"],
+      "Un bracelet élastique en perles d'œil de tigre, aux reflets dorés et bruns. Une pierre réputée porte-bonheur, pour lui comme pour elle.",
+      ["Perles d'œil de tigre", "Monté sur élastique", "Mixte"]),
+    C("1005005970587158", "bracelet-cubain", "Bracelet maille cubaine en acier inoxydable", S, 2.16, 4, ["lui", "petits"],
+      "Une maille cubaine en acier inoxydable, argentée, dorée ou noire, qui ne ternit pas. Le bijou homme indémodable.",
+      ["Acier inoxydable", "Argenté, doré ou noir", "Fermoir sécurisé"]),
+    C("1005007170150369", "chaine-acier-homme", "Chaîne en acier inoxydable", S, 1.72, 3, ["lui", "petits"],
+      "Une chaîne fine en acier inoxydable, argentée, dorée ou noire, à porter seule ou avec un pendentif.",
+      ["Acier inoxydable", "Plusieurs longueurs et coloris", "Résiste à l'eau"])
+  ];
+  P.unshift(...COFFRETS);
+
   const CFG = window.GIVRE_CONFIG || {};
   const DATE = CFG.dateVerificationPrix;
   // Prix de vente = prix fournisseur × coefficient, arrondi à ,90 € au-dessus.
@@ -830,6 +899,51 @@
       p.enPromo = true;
     }
   });
+
+  /* Packs cadeaux : plusieurs articles du catalogue réunis, moins chers qu'achetés séparément.
+     Prix = somme des prix actuels des articles, moins la remise de js/config.js (rubrique `packs`),
+     arrondi à ,90 € en dessous. Le prix barré est la somme de leurs prix habituels. */
+  const REMISE_PACK = (CFG.packs && CFG.packs.remise) || 0.05;
+  const parId = new Map(P.map((p) => [p.id, p]));
+  const PACKS = [
+    { id: "pack-elle-eclat", nom: "Pack Elle Éclat : parure cristal, collier cœur et parfum vanille", pour: ["elle"],
+      contenu: ["parure-goutte-cristal", "collier-coeur-cristal", "parfum-ambre-vanille"],
+      description: "Tout pour la faire briller le soir du réveillon : la parure collier et boucles d'oreilles gouttes de cristal, le collier cœur irisé et l'eau de parfum à la vanille." },
+    { id: "pack-elle-precieuse", nom: "Pack Elle Précieuse : montre strass, collier opale et parfum", pour: ["elle"],
+      contenu: ["parure-montre-doree", "collier-opale", "parfum-ambre-vanille"],
+      description: "La montre dorée sertie de strass et sa parure cœur, un collier opale pour tous les jours et une eau de parfum vanillée : un vrai coffret de fête." },
+    { id: "pack-lui-gentleman", nom: "Pack Lui Gentleman : coffret 5 pièces, parfum et bracelets cuir", pour: ["lui", "premium"],
+      contenu: ["coffret-homme-5pieces", "parfum-whisky-homme", "bracelets-cuir-homme"],
+      description: "Le coffret homme complet (montre, portefeuille, ceinture, lunettes, porte-clés), le parfum boisé Rich and Whisky et quatre bracelets en cuir tressé." },
+    { id: "pack-lui-essentiel", nom: "Pack Lui Essentiel : ceinture et portefeuille, cologne et bracelet", pour: ["lui"],
+      contenu: ["duo-ceinture-portefeuille", "parfum-homme-frais", "bracelet-oeil-tigre"],
+      description: "La ceinture automatique et son portefeuille, une eau de Cologne de poche et un bracelet en œil de tigre : l'essentiel, à petit prix." },
+    { id: "pack-duo-noel", nom: "Pack Duo : une montre pour lui, une parure pour elle", pour: ["lui", "elle"],
+      contenu: ["coffret-tomi-minimal", "coffret-femme-6pieces"],
+      description: "Un cadeau pour deux : la montre TOMI en écrin pour lui, la parure montre et bijoux pour elle." }
+  ];
+  const auNeufCentimes = (v) => { const e = Math.floor(v); return Math.round((v - e >= 0.9 ? e + 0.9 : e - 0.1) * 100) / 100; };
+  const packs = [];
+  PACKS.forEach((k) => {
+    const articles = k.contenu.map((id) => parId.get(id));
+    if (articles.some((a) => !a)) return;
+    const somme = (f) => Math.round(articles.reduce((s, a) => s + f(a), 0) * 100) / 100;
+    const ref = somme((a) => a.prixAvantPromo || a.prix);
+    const prix = auNeufCentimes(somme((a) => a.prix) * (1 - REMISE_PACK));
+    packs.push({
+      id: k.id, nom: k.nom, marque: "Pack Givre", categorie: "coffrets", pack: k.contenu,
+      prixFournisseur: somme((a) => a.prixFournisseur), prix, prixReference: ref, prixAvantPromo: ref, enPromo: true,
+      remise: 1 - prix / ref,
+      images: [`assets/images/products/${k.id}-1.webp`].concat(articles.map((a) => a.images[0])),
+      coloris: null, variantes: null, statut: "disponible", stock: Math.min(...articles.map((a) => a.stock)),
+      badge: null, sortie: articles.map((a) => a.sortie).sort().pop(), pour: k.pour, selection: true, coupDeCoeur: false,
+      description: k.description + " Vous payez moins cher qu'en achetant chaque article séparément.",
+      caracteristiques: articles.map((a) => "1 × " + a.nom),
+      dateVerification: DATE, source: null
+    });
+  });
+  P.unshift(...packs);
+  P.forEach((p, i) => { p.ordre = i; });
 
   window.GIVRE_DATA = { categories: CATEGORIES, statuts: STATUTS, produits: P, promo: promoActive ? PROMO : null };
 })();

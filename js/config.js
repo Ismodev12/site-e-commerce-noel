@@ -82,6 +82,13 @@ window.GIVRE_CONFIG = {
     coefficient: 1.6
   },
 
+  /* Packs cadeaux (catégorie Coffrets & bijoux) : remise supplémentaire sur la somme des prix
+     actuels des articles du pack. Pendant la promo à -30 %, 5 % de plus laisse environ 6 % de marge ;
+     au-delà de 10 %, les packs sont vendus à perte. */
+  packs: {
+    remise: 0.05
+  },
+
   dateVerificationPrix: "2026-12-07",
   devise: "EUR",
   locale: "fr-FR"

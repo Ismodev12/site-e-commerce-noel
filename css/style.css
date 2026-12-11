@@ -1080,3 +1080,7 @@ fieldset.form-bloc legend h2 { margin: 0; }
 
 /* Un bloc masqué reste masqué, même s'il a un display défini (ex. le bloc point relais). */
 .relais[hidden], .modes[hidden] { display: none; }
+
+/* Photos mises en scène (coffrets, bijoux, parfums) et visuels des packs : plein cadre,
+   sans le détourage sur fond lin des autres produits. */
+img[src*="-scene-"], img[src*="/pack-"] { object-fit: cover !important; padding: 0 !important; mix-blend-mode: normal !important; }

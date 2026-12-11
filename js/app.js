@@ -76,7 +76,10 @@
   /* Pastille de remise, coin haut droit de la photo. */
   function promoHtml(p) {
     if (!p.enPromo || !achetable(p)) return "";
-    return '<span class="badge-promo" aria-label="Remise de ' + Math.round(DATA.promo.taux * 100) + ' %">-' + Math.round(DATA.promo.taux * 100) + " %</span>";
+    // Les packs ont leur propre remise ; les autres produits suivent la promo de la boutique.
+    const taux = Math.round((p.remise != null ? p.remise : DATA.promo ? DATA.promo.taux : 0) * 100);
+    if (!taux) return "";
+    return '<span class="badge-promo" aria-label="Remise de ' + taux + ' %">-' + taux + " %</span>";
   }
 
   function prixHtml(p) {
